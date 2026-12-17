@@ -1,0 +1,498 @@
+{
+  "n_samples": 4000,
+  "source_filter": "all",
+  "source_counts": {
+    "seed": 4000
+  },
+  "missing_text_fields": {
+    "empty_title": 0,
+    "empty_hook": 0,
+    "empty_hashtags": 222
+  },
+  "descriptive_stats": [
+    {
+      "variable": "views",
+      "label_tr": "İzlenme Sayısı",
+      "count": 4000,
+      "missing": 0,
+      "mean": 172376.693,
+      "median": 67934.0,
+      "std": 329429.349,
+      "min": 384.0,
+      "q1": 25659.75,
+      "q3": 177776.75,
+      "max": 5926102.0,
+      "skewness": 6.158,
+      "kurtosis": 61.342
+    },
+    {
+      "variable": "likes",
+      "label_tr": "Beğeni Sayısı",
+      "count": 4000,
+      "missing": 0,
+      "mean": 16227.335,
+      "median": 5351.5,
+      "std": 35630.769,
+      "min": 9.0,
+      "q1": 1779.5,
+      "q3": 15696.5,
+      "max": 711128.0,
+      "skewness": 7.144,
+      "kurtosis": 82.595
+    },
+    {
+      "variable": "comments",
+      "label_tr": "Yorum Sayısı",
+      "count": 4000,
+      "missing": 0,
+      "mean": 436.699,
+      "median": 136.0,
+      "std": 971.399,
+      "min": 0.0,
+      "q1": 44.0,
+      "q3": 423.25,
+      "max": 15409.0,
+      "skewness": 6.554,
+      "kurtosis": 62.376
+    },
+    {
+      "variable": "engagement_rate",
+      "label_tr": "Etkileşim Oranı (%)",
+      "count": 4000,
+      "missing": 0,
+      "mean": 8.475,
+      "median": 8.515,
+      "std": 2.012,
+      "min": 0.851,
+      "q1": 7.134,
+      "q3": 9.856,
+      "max": 15.099,
+      "skewness": -0.156,
+      "kurtosis": 0.031
+    },
+    {
+      "variable": "virality_score",
+      "label_tr": "Viralite Skoru (0-100)",
+      "count": 4000,
+      "missing": 0,
+      "mean": 63.567,
+      "median": 64.1,
+      "std": 14.51,
+      "min": 6.58,
+      "q1": 53.862,
+      "q3": 74.0,
+      "max": 98.0,
+      "skewness": -0.201,
+      "kurtosis": -0.063
+    },
+    {
+      "variable": "publish_hour",
+      "label_tr": "Paylaşım Saati",
+      "count": 4000,
+      "missing": 0,
+      "mean": 11.329,
+      "median": 11.0,
+      "std": 6.847,
+      "min": 0.0,
+      "q1": 5.0,
+      "q3": 17.0,
+      "max": 23.0,
+      "skewness": 0.031,
+      "kurtosis": -1.178
+    },
+    {
+      "variable": "hook_char_len",
+      "label_tr": "Kanca Uzunluğu (krk)",
+      "count": 4000,
+      "missing": 0,
+      "mean": 66.653,
+      "median": 65.0,
+      "std": 15.454,
+      "min": 42.0,
+      "q1": 59.0,
+      "q3": 71.0,
+      "max": 142.0,
+      "skewness": 2.977,
+      "kurtosis": 11.609
+    },
+    {
+      "variable": "hashtag_count",
+      "label_tr": "Hashtag Sayısı",
+      "count": 4000,
+      "missing": 0,
+      "mean": 4.204,
+      "median": 4.0,
+      "std": 2.492,
+      "min": 0.0,
+      "q1": 3.0,
+      "q3": 6.0,
+      "max": 10.0,
+      "skewness": 0.455,
+      "kurtosis": -0.359
+    },
+    {
+      "variable": "trigger_word_count",
+      "label_tr": "Tetikleyici Kelime Sayısı",
+      "count": 4000,
+      "missing": 0,
+      "mean": 1.226,
+      "median": 1.0,
+      "std": 1.113,
+      "min": 0.0,
+      "q1": 0.0,
+      "q3": 2.0,
+      "max": 5.0,
+      "skewness": 0.609,
+      "kurtosis": -0.473
+    },
+    {
+      "variable": "sentiment_intensity",
+      "label_tr": "Duygusal Yoğunluk",
+      "count": 4000,
+      "missing": 0,
+      "mean": 0.378,
+      "median": 0.386,
+      "std": 0.286,
+      "min": 0.0,
+      "q1": 0.0,
+      "q3": 0.523,
+      "max": 1.0,
+      "skewness": 0.093,
+      "kurtosis": -0.915
+    }
+  ],
+  "outlier_analysis": [
+    {
+      "variable": "views",
+      "label_tr": "İzlenme Sayısı",
+      "q1": 25659.75,
+      "q3": 177776.75,
+      "iqr": 152117.0,
+      "iqr_lower": -202515.75,
+      "iqr_upper": 405952.25,
+      "iqr_outlier_count": 421,
+      "iqr_outlier_pct": 10.53,
+      "z3_outlier_count": 80,
+      "z3_outlier_pct": 2.0
+    },
+    {
+      "variable": "likes",
+      "label_tr": "Beğeni Sayısı",
+      "q1": 1779.5,
+      "q3": 15696.5,
+      "iqr": 13917.0,
+      "iqr_lower": -19096.0,
+      "iqr_upper": 36572.0,
+      "iqr_outlier_count": 443,
+      "iqr_outlier_pct": 11.07,
+      "z3_outlier_count": 78,
+      "z3_outlier_pct": 1.95
+    },
+    {
+      "variable": "comments",
+      "label_tr": "Yorum Sayısı",
+      "q1": 44.0,
+      "q3": 423.25,
+      "iqr": 379.25,
+      "iqr_lower": -524.88,
+      "iqr_upper": 992.12,
+      "iqr_outlier_count": 434,
+      "iqr_outlier_pct": 10.85,
+      "z3_outlier_count": 70,
+      "z3_outlier_pct": 1.75
+    },
+    {
+      "variable": "engagement_rate",
+      "label_tr": "Etkileşim Oranı (%)",
+      "q1": 7.13,
+      "q3": 9.86,
+      "iqr": 2.72,
+      "iqr_lower": 3.05,
+      "iqr_upper": 13.94,
+      "iqr_outlier_count": 29,
+      "iqr_outlier_pct": 0.73,
+      "z3_outlier_count": 17,
+      "z3_outlier_pct": 0.43
+    },
+    {
+      "variable": "virality_score",
+      "label_tr": "Viralite Skoru (0-100)",
+      "q1": 53.86,
+      "q3": 74.0,
+      "iqr": 20.14,
+      "iqr_lower": 23.66,
+      "iqr_upper": 104.21,
+      "iqr_outlier_count": 23,
+      "iqr_outlier_pct": 0.57,
+      "z3_outlier_count": 9,
+      "z3_outlier_pct": 0.22
+    },
+    {
+      "variable": "publish_hour",
+      "label_tr": "Paylaşım Saati",
+      "q1": 5.0,
+      "q3": 17.0,
+      "iqr": 12.0,
+      "iqr_lower": -13.0,
+      "iqr_upper": 35.0,
+      "iqr_outlier_count": 0,
+      "iqr_outlier_pct": 0.0,
+      "z3_outlier_count": 0,
+      "z3_outlier_pct": 0.0
+    },
+    {
+      "variable": "hook_char_len",
+      "label_tr": "Kanca Uzunluğu (krk)",
+      "q1": 59.0,
+      "q3": 71.0,
+      "iqr": 12.0,
+      "iqr_lower": 41.0,
+      "iqr_upper": 89.0,
+      "iqr_outlier_count": 135,
+      "iqr_outlier_pct": 3.38,
+      "z3_outlier_count": 135,
+      "z3_outlier_pct": 3.38
+    },
+    {
+      "variable": "hashtag_count",
+      "label_tr": "Hashtag Sayısı",
+      "q1": 3.0,
+      "q3": 6.0,
+      "iqr": 3.0,
+      "iqr_lower": -1.5,
+      "iqr_upper": 10.5,
+      "iqr_outlier_count": 0,
+      "iqr_outlier_pct": 0.0,
+      "z3_outlier_count": 0,
+      "z3_outlier_pct": 0.0
+    },
+    {
+      "variable": "trigger_word_count",
+      "label_tr": "Tetikleyici Kelime Sayısı",
+      "q1": 0.0,
+      "q3": 2.0,
+      "iqr": 2.0,
+      "iqr_lower": -3.0,
+      "iqr_upper": 5.0,
+      "iqr_outlier_count": 0,
+      "iqr_outlier_pct": 0.0,
+      "z3_outlier_count": 10,
+      "z3_outlier_pct": 0.25
+    },
+    {
+      "variable": "sentiment_intensity",
+      "label_tr": "Duygusal Yoğunluk",
+      "q1": 0.0,
+      "q3": 0.52,
+      "iqr": 0.52,
+      "iqr_lower": -0.78,
+      "iqr_upper": 1.31,
+      "iqr_outlier_count": 0,
+      "iqr_outlier_pct": 0.0,
+      "z3_outlier_count": 0,
+      "z3_outlier_pct": 0.0
+    }
+  ],
+  "target_correlations": [
+    {
+      "feature": "excess_hashtags",
+      "label_tr": "5 Üzeri Fazla Hashtag",
+      "pearson_r_virality": -0.4422,
+      "pearson_p_value": 3.61e-191,
+      "spearman_rho_virality": -0.4242,
+      "spearman_p_value": 1.93e-174,
+      "pearson_r_engagement": -0.3818,
+      "significant_005": true
+    },
+    {
+      "feature": "has_number_hook",
+      "label_tr": "Sayı / Liste Kancası Varlığı",
+      "pearson_r_virality": 0.4347,
+      "pearson_p_value": 4.17e-184,
+      "spearman_rho_virality": 0.4373,
+      "spearman_p_value": 1.72e-186,
+      "pearson_r_engagement": 0.362,
+      "significant_005": true
+    },
+    {
+      "feature": "urgency_word_count",
+      "label_tr": "Aciliyet / Durdurma İfadesi",
+      "pearson_r_virality": 0.3938,
+      "pearson_p_value": 1.66e-148,
+      "spearman_rho_virality": 0.3604,
+      "spearman_p_value": 5.27e-123,
+      "pearson_r_engagement": 0.331,
+      "significant_005": true
+    },
+    {
+      "feature": "has_question_hook",
+      "label_tr": "İlk Cümlede Soru Kancası",
+      "pearson_r_virality": 0.3899,
+      "pearson_p_value": 2.4e-145,
+      "spearman_rho_virality": 0.3905,
+      "spearman_p_value": 7.4e-146,
+      "pearson_r_engagement": 0.3228,
+      "significant_005": true
+    },
+    {
+      "feature": "hashtag_optimal_band",
+      "label_tr": "İdeal Hashtag Bandı (3-5)",
+      "pearson_r_virality": 0.3734,
+      "pearson_p_value": 1.39e-132,
+      "spearman_rho_virality": 0.3709,
+      "spearman_p_value": 1.06e-130,
+      "pearson_r_engagement": 0.3144,
+      "significant_005": true
+    },
+    {
+      "feature": "trigger_word_count",
+      "label_tr": "Merak / Tetikleyici Kelime Sayısı",
+      "pearson_r_virality": 0.3368,
+      "pearson_p_value": 1.18e-106,
+      "spearman_rho_virality": 0.3498,
+      "spearman_p_value": 1.75e-115,
+      "pearson_r_engagement": 0.2722,
+      "significant_005": true
+    },
+    {
+      "feature": "is_dead_hours",
+      "label_tr": "Düşük Trafik Saati (02:00-06:00)",
+      "pearson_r_virality": -0.3092,
+      "pearson_p_value": 2.4e-89,
+      "spearman_rho_virality": -0.3081,
+      "spearman_p_value": 1.06e-88,
+      "pearson_r_engagement": -0.2566,
+      "significant_005": true
+    },
+    {
+      "feature": "hashtag_count",
+      "label_tr": "Hashtag Sayısı",
+      "pearson_r_virality": -0.3043,
+      "pearson_p_value": 1.89e-86,
+      "spearman_rho_virality": -0.2404,
+      "spearman_p_value": 1.11e-53,
+      "pearson_r_engagement": -0.262,
+      "significant_005": true
+    },
+    {
+      "feature": "is_prime_time",
+      "label_tr": "Akşam Prime-Time (18:00-22:00)",
+      "pearson_r_virality": 0.2739,
+      "pearson_p_value": 8.73e-70,
+      "spearman_rho_virality": 0.2713,
+      "spearman_p_value": 1.9e-68,
+      "pearson_r_engagement": 0.2291,
+      "significant_005": true
+    },
+    {
+      "feature": "sentiment_intensity",
+      "label_tr": "Duygusal Yoğunluk",
+      "pearson_r_virality": 0.2237,
+      "pearson_p_value": 1.55e-46,
+      "spearman_rho_virality": 0.1989,
+      "spearman_p_value": 5.8e-37,
+      "pearson_r_engagement": 0.1749,
+      "significant_005": true
+    },
+    {
+      "feature": "emoji_count",
+      "label_tr": "Emoji Sayısı",
+      "pearson_r_virality": 0.1564,
+      "pearson_p_value": 2.5e-23,
+      "spearman_rho_virality": 0.1473,
+      "spearman_p_value": 7.73e-21,
+      "pearson_r_engagement": 0.1308,
+      "significant_005": true
+    },
+    {
+      "feature": "hook_char_len",
+      "label_tr": "Kanca Karakter Uzunluğu",
+      "pearson_r_virality": -0.1475,
+      "pearson_p_value": 6.95e-21,
+      "spearman_rho_virality": 0.1181,
+      "spearman_p_value": 6.6e-14,
+      "pearson_r_engagement": -0.1243,
+      "significant_005": true
+    }
+  ],
+  "vif_analysis": [
+    {
+      "feature": "trigger_word_count",
+      "label_tr": "Merak / Tetikleyici Kelime Sayısı",
+      "vif": 2.139,
+      "status": "Kabul Edilebilir (<5)"
+    },
+    {
+      "feature": "urgency_word_count",
+      "label_tr": "Aciliyet / Durdurma İfadesi",
+      "vif": 2.056,
+      "status": "Kabul Edilebilir (<5)"
+    },
+    {
+      "feature": "has_number_hook",
+      "label_tr": "Sayı / Liste Kancası Varlığı",
+      "vif": 1.507,
+      "status": "Kabul Edilebilir (<5)"
+    },
+    {
+      "feature": "has_question_hook",
+      "label_tr": "İlk Cümlede Soru Kancası",
+      "vif": 1.355,
+      "status": "Kabul Edilebilir (<5)"
+    },
+    {
+      "feature": "sentiment_intensity",
+      "label_tr": "Duygusal Yoğunluk",
+      "vif": 1.334,
+      "status": "Kabul Edilebilir (<5)"
+    },
+    {
+      "feature": "sentiment_polarity",
+      "label_tr": "Duygu Yönü (Pozitif/Negatif)",
+      "vif": 1.211,
+      "status": "Kabul Edilebilir (<5)"
+    },
+    {
+      "feature": "is_prime_time",
+      "label_tr": "Akşam Prime-Time (18:00-22:00)",
+      "vif": 1.074,
+      "status": "Kabul Edilebilir (<5)"
+    },
+    {
+      "feature": "is_dead_hours",
+      "label_tr": "Düşük Trafik Saati (02:00-06:00)",
+      "vif": 1.074,
+      "status": "Kabul Edilebilir (<5)"
+    },
+    {
+      "feature": "emoji_count",
+      "label_tr": "Emoji Sayısı",
+      "vif": 1.048,
+      "status": "Kabul Edilebilir (<5)"
+    },
+    {
+      "feature": "hook_char_len",
+      "label_tr": "Kanca Karakter Uzunluğu",
+      "vif": 1.036,
+      "status": "Kabul Edilebilir (<5)"
+    },
+    {
+      "feature": "uppercase_ratio",
+      "label_tr": "Büyük Harf Oranı",
+      "vif": 1.036,
+      "status": "Kabul Edilebilir (<5)"
+    },
+    {
+      "feature": "is_tiktok",
+      "label_tr": "Platform: TikTok",
+      "vif": 1.002,
+      "status": "Kabul Edilebilir (<5)"
+    },
+    {
+      "feature": "hashtag_count",
+      "label_tr": "Hashtag Sayısı",
+      "vif": 1.001,
+      "status": "Kabul Edilebilir (<5)"
+    }
+  ]
+}

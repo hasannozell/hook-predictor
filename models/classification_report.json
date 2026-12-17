@@ -1,0 +1,129 @@
+{
+  "trained_at": "2026-12-17T19:32:53.634502+00:00",
+  "n_samples": 4000,
+  "source_filter": "all",
+  "selection_metric": "cv_macro_f1",
+  "best_model": "LogisticRegression",
+  "class_labels": [
+    "Düşük Viralite",
+    "Orta Viralite",
+    "Yüksek Viralite"
+  ],
+  "thresholds": {
+    "low_med": 57.37,
+    "med_high": 70.82,
+    "top25_binary": 74.47
+  },
+  "models": [
+    {
+      "model": "LogisticRegression",
+      "cv_macro_f1": 0.7236,
+      "cv_macro_f1_std": 0.0119,
+      "test_accuracy": 0.7438,
+      "macro_precision": 0.7468,
+      "macro_recall": 0.7493,
+      "macro_f1": 0.7479,
+      "weighted_f1": 0.7428,
+      "roc_auc_ovr": 0.8916
+    },
+    {
+      "model": "RandomForestClassifier",
+      "cv_macro_f1": 0.711,
+      "cv_macro_f1_std": 0.0164,
+      "test_accuracy": 0.7362,
+      "macro_precision": 0.7382,
+      "macro_recall": 0.7455,
+      "macro_f1": 0.7411,
+      "weighted_f1": 0.734,
+      "roc_auc_ovr": 0.8897
+    },
+    {
+      "model": "XGBClassifier",
+      "cv_macro_f1": 0.7071,
+      "cv_macro_f1_std": 0.0131,
+      "test_accuracy": 0.7362,
+      "macro_precision": 0.7382,
+      "macro_recall": 0.7428,
+      "macro_f1": 0.7401,
+      "weighted_f1": 0.7346,
+      "roc_auc_ovr": 0.8979
+    },
+    {
+      "model": "KNeighbors (k=15)",
+      "cv_macro_f1": 0.6619,
+      "cv_macro_f1_std": 0.0154,
+      "test_accuracy": 0.6663,
+      "macro_precision": 0.6685,
+      "macro_recall": 0.6776,
+      "macro_f1": 0.6722,
+      "weighted_f1": 0.6642,
+      "roc_auc_ovr": 0.8419
+    }
+  ],
+  "per_class_metrics": [
+    {
+      "class_name": "Düşük Viralite",
+      "precision": 0.793,
+      "recall": 0.8248,
+      "f1_score": 0.8086,
+      "support": 274
+    },
+    {
+      "class_name": "Orta Viralite",
+      "precision": 0.6757,
+      "recall": 0.6515,
+      "f1_score": 0.6633,
+      "support": 307
+    },
+    {
+      "class_name": "Yüksek Viralite",
+      "precision": 0.7717,
+      "recall": 0.7717,
+      "f1_score": 0.7717,
+      "support": 219
+    }
+  ],
+  "confusion_matrix": [
+    [
+      226,
+      46,
+      2
+    ],
+    [
+      59,
+      200,
+      48
+    ],
+    [
+      0,
+      50,
+      169
+    ]
+  ],
+  "binary_high_virality_models": [
+    {
+      "model": "XGBClassifier",
+      "binary_auc": 0.9509,
+      "binary_f1": 0.7403,
+      "binary_accuracy": 0.9
+    },
+    {
+      "model": "RandomForestClassifier",
+      "binary_auc": 0.9495,
+      "binary_f1": 0.7459,
+      "binary_accuracy": 0.9038
+    },
+    {
+      "model": "LogisticRegression",
+      "binary_auc": 0.9469,
+      "binary_f1": 0.719,
+      "binary_accuracy": 0.8925
+    },
+    {
+      "model": "KNeighbors (k=15)",
+      "binary_auc": 0.9151,
+      "binary_f1": 0.6335,
+      "binary_accuracy": 0.8712
+    }
+  ]
+}

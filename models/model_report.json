@@ -1,0 +1,611 @@
+{
+  "trained_at": "2026-12-17T19:32:47.684358+00:00",
+  "n_samples": 4000,
+  "n_train": 3200,
+  "n_test": 800,
+  "source_filter": "all",
+  "selection_metric": "cv_r2",
+  "best_model": "HistGradientBoosting (Tuned)",
+  "models": [
+    {
+      "model": "HistGradientBoosting (Tuned)",
+      "cv_r2": 0.7918,
+      "cv_r2_std": 0.0,
+      "test_r2": 0.7909,
+      "mae": 5.085,
+      "rmse": 6.336,
+      "is_tree_shap_compatible": true
+    },
+    {
+      "model": "Ridge (Doğrusal Baz)",
+      "cv_r2": 0.7885,
+      "cv_r2_std": 0.0163,
+      "test_r2": 0.7855,
+      "mae": 5.151,
+      "rmse": 6.418,
+      "is_tree_shap_compatible": false
+    },
+    {
+      "model": "XGBoost (Tuned)",
+      "cv_r2": 0.7866,
+      "cv_r2_std": 0.0,
+      "test_r2": 0.7958,
+      "mae": 5.004,
+      "rmse": 6.262,
+      "is_tree_shap_compatible": true
+    },
+    {
+      "model": "HistGradientBoosting",
+      "cv_r2": 0.7791,
+      "cv_r2_std": 0.0206,
+      "test_r2": 0.7905,
+      "mae": 5.072,
+      "rmse": 6.344,
+      "is_tree_shap_compatible": true
+    },
+    {
+      "model": "XGBoost",
+      "cv_r2": 0.7738,
+      "cv_r2_std": 0.0194,
+      "test_r2": 0.7844,
+      "mae": 5.115,
+      "rmse": 6.434,
+      "is_tree_shap_compatible": true
+    },
+    {
+      "model": "RandomForest",
+      "cv_r2": 0.7603,
+      "cv_r2_std": 0.018,
+      "test_r2": 0.7681,
+      "mae": 5.365,
+      "rmse": 6.673,
+      "is_tree_shap_compatible": true
+    },
+    {
+      "model": "MLPRegressor (Yapay Sinir Ağı)",
+      "cv_r2": 0.7562,
+      "cv_r2_std": 0.0171,
+      "test_r2": 0.7547,
+      "mae": 5.413,
+      "rmse": 6.863,
+      "is_tree_shap_compatible": false
+    }
+  ],
+  "tuning_comparison": [
+    {
+      "model": "HistGradientBoosting",
+      "default_cv_r2": 0.7791,
+      "tuned_cv_r2": 0.7918,
+      "cv_r2_gain": 0.0127,
+      "tuned_test_r2": 0.7909,
+      "tuned_mae": 5.085,
+      "best_params": {
+        "min_samples_leaf": 35,
+        "max_iter": 160,
+        "max_depth": 4,
+        "learning_rate": 0.07,
+        "l2_regularization": 3.0
+      }
+    },
+    {
+      "model": "XGBoost",
+      "default_cv_r2": 0.7738,
+      "tuned_cv_r2": 0.7866,
+      "cv_r2_gain": 0.0128,
+      "tuned_test_r2": 0.7958,
+      "tuned_mae": 5.004,
+      "best_params": {
+        "subsample": 0.85,
+        "reg_lambda": 1.0,
+        "n_estimators": 300,
+        "max_depth": 4,
+        "learning_rate": 0.07,
+        "colsample_bytree": 0.95
+      }
+    }
+  ],
+  "ablation_tfidf_svd": {
+    "baseline_36_features_cv_r2": 0.7812,
+    "hybrid_tfidf_svd_cv_r2": 0.776,
+    "cv_r2_delta": -0.0051,
+    "hybrid_test_r2": 0.7871,
+    "hybrid_test_mae": 5.143,
+    "svd_components": 12,
+    "svd_explained_variance_pct": 38.93
+  },
+  "top_discriminative_ngrams": [
+    {
+      "ngram": "arkadaşlar",
+      "mean_tfidf": 0.007,
+      "pearson_r": -0.3311,
+      "p_value": 1.02e-82,
+      "direction": "Negatif Etki"
+    },
+    {
+      "ngram": "arkadaşlar bugün",
+      "mean_tfidf": 0.007,
+      "pearson_r": -0.3311,
+      "p_value": 1.02e-82,
+      "direction": "Negatif Etki"
+    },
+    {
+      "ngram": "beraber",
+      "mean_tfidf": 0.007,
+      "pearson_r": -0.3311,
+      "p_value": 1.02e-82,
+      "direction": "Negatif Etki"
+    },
+    {
+      "ngram": "beraber çok",
+      "mean_tfidf": 0.007,
+      "pearson_r": -0.3311,
+      "p_value": 1.02e-82,
+      "direction": "Negatif Etki"
+    },
+    {
+      "ngram": "bugün sizlerle",
+      "mean_tfidf": 0.007,
+      "pearson_r": -0.3311,
+      "p_value": 1.02e-82,
+      "direction": "Negatif Etki"
+    },
+    {
+      "ngram": "merhaba",
+      "mean_tfidf": 0.007,
+      "pearson_r": -0.3311,
+      "p_value": 1.02e-82,
+      "direction": "Negatif Etki"
+    },
+    {
+      "ngram": "merhaba arkadaşlar",
+      "mean_tfidf": 0.007,
+      "pearson_r": -0.3311,
+      "p_value": 1.02e-82,
+      "direction": "Negatif Etki"
+    },
+    {
+      "ngram": "sizlerle",
+      "mean_tfidf": 0.007,
+      "pearson_r": -0.3311,
+      "p_value": 1.02e-82,
+      "direction": "Negatif Etki"
+    },
+    {
+      "ngram": "sizlerle beraber",
+      "mean_tfidf": 0.007,
+      "pearson_r": -0.3311,
+      "p_value": 1.02e-82,
+      "direction": "Negatif Etki"
+    },
+    {
+      "ngram": "uzun",
+      "mean_tfidf": 0.0141,
+      "pearson_r": -0.3311,
+      "p_value": 1.02e-82,
+      "direction": "Negatif Etki"
+    },
+    {
+      "ngram": "uzun uzun",
+      "mean_tfidf": 0.007,
+      "pearson_r": -0.3311,
+      "p_value": 1.02e-82,
+      "direction": "Negatif Etki"
+    },
+    {
+      "ngram": "çok uzun",
+      "mean_tfidf": 0.007,
+      "pearson_r": -0.3311,
+      "p_value": 1.02e-82,
+      "direction": "Negatif Etki"
+    },
+    {
+      "ngram": "için gizli",
+      "mean_tfidf": 0.0264,
+      "pearson_r": 0.3283,
+      "p_value": 2.58e-81,
+      "direction": "Pozitif Etki"
+    },
+    {
+      "ngram": "sakın",
+      "mean_tfidf": 0.0268,
+      "pearson_r": 0.3282,
+      "p_value": 3.07e-81,
+      "direction": "Pozitif Etki"
+    },
+    {
+      "ngram": "alacağız",
+      "mean_tfidf": 0.0044,
+      "pearson_r": -0.3274,
+      "p_value": 7.95e-81,
+      "direction": "Negatif Etki"
+    },
+    {
+      "ngram": "bakacağız",
+      "mean_tfidf": 0.0044,
+      "pearson_r": -0.3274,
+      "p_value": 7.95e-81,
+      "direction": "Negatif Etki"
+    },
+    {
+      "ngram": "bakacağız ve",
+      "mean_tfidf": 0.0044,
+      "pearson_r": -0.3274,
+      "p_value": 7.95e-81,
+      "direction": "Negatif Etki"
+    },
+    {
+      "ngram": "detayına",
+      "mean_tfidf": 0.0044,
+      "pearson_r": -0.3274,
+      "p_value": 7.95e-81,
+      "direction": "Negatif Etki"
+    },
+    {
+      "ngram": "detayına tek",
+      "mean_tfidf": 0.0044,
+      "pearson_r": -0.3274,
+      "p_value": 7.95e-81,
+      "direction": "Negatif Etki"
+    },
+    {
+      "ngram": "her",
+      "mean_tfidf": 0.0044,
+      "pearson_r": -0.3274,
+      "p_value": 7.95e-81,
+      "direction": "Negatif Etki"
+    }
+  ],
+  "engagement_model_metrics": {
+    "best_model": "Ridge",
+    "cv_r2": 0.5553,
+    "test_r2": 0.497,
+    "mae": 1.094,
+    "all_candidates": [
+      {
+        "model": "Ridge",
+        "cv_r2": 0.5553,
+        "test_r2": 0.497,
+        "mae": 1.094
+      },
+      {
+        "model": "HistGradientBoosting",
+        "cv_r2": 0.5314,
+        "test_r2": 0.4987,
+        "mae": 1.088
+      },
+      {
+        "model": "XGBoost",
+        "cv_r2": 0.528,
+        "test_r2": 0.4957,
+        "mae": 1.095
+      }
+    ]
+  },
+  "leakage_audit": {
+    "passed": true,
+    "leaked_columns": [],
+    "train_test_id_overlap": 0,
+    "exact_hook_overlap_test_rows": 409,
+    "exact_hook_overlap_test_pct": 51.12,
+    "suspicious_high_corr_features": [],
+    "model_selection_criterion": "5-Fold CV R2 (Test seti seçimde kullanılmaz)",
+    "tfidf_fit_scope": "Yalnızca eğitim bölmesi / CV fold içi",
+    "source_counts": {
+      "seed": 4000
+    },
+    "is_synthetic_only": true,
+    "warnings": [
+      "UYARI: Test setindeki kanca metinlerinin %51.12'i eğitim setinde birebir geçiyor; Grup bazlı bölme veya daha çeşitli gerçek veri önerilir.",
+      "BİLGİ (Akademik Şeffaflık): Bu eğitim yalnızca sentetik simülasyon (source='seed') verisiyle yapılmıştır; gerçek dünya genellemesi için kazınmış (source='scraped') verilerle doğrulanmalıdır."
+    ]
+  },
+  "regression_diagnostics": {
+    "residual_mean": -0.0221,
+    "residual_std": 6.3402,
+    "residual_skewness": -0.1122,
+    "residual_kurtosis": -0.1394,
+    "shapiro_stat": 0.9983,
+    "shapiro_p_value": 0.8997,
+    "heteroscedasticity_r": -0.0523,
+    "heteroscedasticity_p": 0.1392,
+    "within_2sigma_pct": 96.12
+  },
+  "learning_curve": {
+    "train_sizes": [
+      384,
+      819,
+      1254,
+      1689,
+      2124,
+      2560
+    ],
+    "train_r2_mean": [
+      0.8814,
+      0.8592,
+      0.8564,
+      0.8534,
+      0.8517,
+      0.8483
+    ],
+    "train_r2_std": [
+      0.0091,
+      0.0034,
+      0.0058,
+      0.0049,
+      0.0029,
+      0.0039
+    ],
+    "val_r2_mean": [
+      0.7217,
+      0.7614,
+      0.7737,
+      0.7838,
+      0.7899,
+      0.7918
+    ],
+    "val_r2_std": [
+      0.0215,
+      0.0112,
+      0.0172,
+      0.0165,
+      0.0191,
+      0.018
+    ],
+    "final_train_val_gap": 0.0565,
+    "diagnosis": "Dengeli Bias–Variance Profili — Eğitim ve doğrulama eğrileri sağlıklı biçimde yakınsamaktadır."
+  },
+  "global_shap_top_features": [
+    {
+      "feature": "hashtag_count",
+      "label_tr": "Hashtag Sayısı",
+      "mean_abs_shap": 3.7905,
+      "direction_corr": -0.8,
+      "effect_sign": "Negatif Etki"
+    },
+    {
+      "feature": "has_question_hook",
+      "label_tr": "İlk Cümlede Soru Kancası",
+      "mean_abs_shap": 3.5347,
+      "direction_corr": 0.987,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "has_number_hook",
+      "label_tr": "Sayı / Liste Kancası Varlığı",
+      "mean_abs_shap": 2.7073,
+      "direction_corr": 0.989,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "hashtag_optimal_band",
+      "label_tr": "İdeal Hashtag Bandı (3-5)",
+      "mean_abs_shap": 2.5953,
+      "direction_corr": 0.99,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "publish_hour",
+      "label_tr": "Paylaşım Saati",
+      "mean_abs_shap": 2.2156,
+      "direction_corr": 0.871,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "is_prime_time",
+      "label_tr": "Akşam Prime-Time (18:00-22:00)",
+      "mean_abs_shap": 1.7891,
+      "direction_corr": 0.991,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "is_dead_hours",
+      "label_tr": "Düşük Trafik Saati (02:00-06:00)",
+      "mean_abs_shap": 1.3573,
+      "direction_corr": -0.985,
+      "effect_sign": "Negatif Etki"
+    },
+    {
+      "feature": "urgency_word_count",
+      "label_tr": "Aciliyet / Durdurma İfadesi",
+      "mean_abs_shap": 1.2847,
+      "direction_corr": 0.975,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "trigger_word_count",
+      "label_tr": "Merak / Tetikleyici Kelime Sayısı",
+      "mean_abs_shap": 1.166,
+      "direction_corr": 0.894,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "sentiment_intensity",
+      "label_tr": "Duygusal Yoğunluk",
+      "mean_abs_shap": 1.1498,
+      "direction_corr": 0.873,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "hook_char_len",
+      "label_tr": "Kanca Karakter Uzunluğu",
+      "mean_abs_shap": 0.8048,
+      "direction_corr": -0.77,
+      "effect_sign": "Negatif Etki"
+    },
+    {
+      "feature": "emoji_count",
+      "label_tr": "Emoji Sayısı",
+      "mean_abs_shap": 0.7051,
+      "direction_corr": 0.954,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "sentiment_polarity",
+      "label_tr": "Duygu Yönü (Pozitif/Negatif)",
+      "mean_abs_shap": 0.6715,
+      "direction_corr": -0.763,
+      "effect_sign": "Negatif Etki"
+    },
+    {
+      "feature": "is_tiktok",
+      "label_tr": "Platform: TikTok",
+      "mean_abs_shap": 0.6048,
+      "direction_corr": 0.952,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "hook_word_count",
+      "label_tr": "Kanca Kelime Sayısı",
+      "mean_abs_shap": 0.4582,
+      "direction_corr": 0.534,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "uppercase_ratio",
+      "label_tr": "Büyük Harf Oranı",
+      "mean_abs_shap": 0.4229,
+      "direction_corr": 0.491,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "is_lunch_peak",
+      "label_tr": "Öğle Zirve Saati (12:00-14:00)",
+      "mean_abs_shap": 0.3702,
+      "direction_corr": 0.973,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "cat_3",
+      "label_tr": "Kategori: Yaşam Tarzı & Vlog",
+      "mean_abs_shap": 0.3292,
+      "direction_corr": -0.954,
+      "effect_sign": "Negatif Etki"
+    },
+    {
+      "feature": "second_person_hook",
+      "label_tr": "İzleyiciye Doğrudan Hitap (Sen)",
+      "mean_abs_shap": 0.3041,
+      "direction_corr": 0.87,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "hour_sin",
+      "label_tr": "Saat Döngüsü (Sin)",
+      "mean_abs_shap": 0.2699,
+      "direction_corr": -0.72,
+      "effect_sign": "Negatif Etki"
+    },
+    {
+      "feature": "cat_0",
+      "label_tr": "Kategori: Teknoloji & Yapay Zeka",
+      "mean_abs_shap": 0.2248,
+      "direction_corr": 0.964,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "title_char_len",
+      "label_tr": "Başlık Karakter Uzunluğu",
+      "mean_abs_shap": 0.174,
+      "direction_corr": -0.256,
+      "effect_sign": "Negatif Etki"
+    },
+    {
+      "feature": "cat_2",
+      "label_tr": "Kategori: Eğitim & Verimlilik",
+      "mean_abs_shap": 0.1122,
+      "direction_corr": -0.895,
+      "effect_sign": "Negatif Etki"
+    },
+    {
+      "feature": "hour_cos",
+      "label_tr": "Saat Döngüsü (Cos)",
+      "mean_abs_shap": 0.0947,
+      "direction_corr": -0.529,
+      "effect_sign": "Negatif Etki"
+    },
+    {
+      "feature": "has_percentage",
+      "label_tr": "Yüzde (%) İstatistik Kullanımı",
+      "mean_abs_shap": 0.0887,
+      "direction_corr": 0.917,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "cat_6",
+      "label_tr": "Kategori: Yemek & Tarif",
+      "mean_abs_shap": 0.0762,
+      "direction_corr": 0.942,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "cat_4",
+      "label_tr": "Kategori: Eğlence & Mizah",
+      "mean_abs_shap": 0.0676,
+      "direction_corr": 0.943,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "title_word_count",
+      "label_tr": "Başlık Kelime Sayısı",
+      "mean_abs_shap": 0.0487,
+      "direction_corr": 0.585,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "hook_length_optimal",
+      "label_tr": "İdeal Kanca Uzunluğu (35-95 krk)",
+      "mean_abs_shap": 0.0412,
+      "direction_corr": 0.964,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "cat_5",
+      "label_tr": "Kategori: Spor & Sağlık",
+      "mean_abs_shap": 0.0363,
+      "direction_corr": -0.837,
+      "effect_sign": "Negatif Etki"
+    },
+    {
+      "feature": "cat_7",
+      "label_tr": "Kategori: Oyun & Espor",
+      "mean_abs_shap": 0.0333,
+      "direction_corr": -0.85,
+      "effect_sign": "Negatif Etki"
+    },
+    {
+      "feature": "exclamation_count",
+      "label_tr": "Ünlem (!) Kullanımı",
+      "mean_abs_shap": 0.0075,
+      "direction_corr": -0.248,
+      "effect_sign": "Negatif Etki"
+    },
+    {
+      "feature": "cat_1",
+      "label_tr": "Kategori: Finans & Girişimcilik",
+      "mean_abs_shap": 0.0052,
+      "direction_corr": 0.635,
+      "effect_sign": "Pozitif Etki"
+    },
+    {
+      "feature": "number_count",
+      "label_tr": "Metindeki Sayı Adedi",
+      "mean_abs_shap": 0.0023,
+      "direction_corr": -0.543,
+      "effect_sign": "Negatif Etki"
+    },
+    {
+      "feature": "question_word_count",
+      "label_tr": "Soru İfadesi Sayısı",
+      "mean_abs_shap": 0.0,
+      "direction_corr": 0.0,
+      "effect_sign": "Karma / Bağlamsal"
+    },
+    {
+      "feature": "excess_hashtags",
+      "label_tr": "5 Üzeri Fazla Hashtag",
+      "mean_abs_shap": 0.0,
+      "direction_corr": 0.0,
+      "effect_sign": "Karma / Bağlamsal"
+    }
+  ]
+}
