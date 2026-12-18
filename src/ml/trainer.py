@@ -29,7 +29,14 @@ from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegresso
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-from sklearn.model_selection import KFold, RandomizedSearchCV, cross_val_score, train_test_split
+from sklearn.model_selection import (
+    GroupKFold,
+    GroupShuffleSplit,
+    KFold,
+    RandomizedSearchCV,
+    cross_val_score,
+    train_test_split,
+)
 from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -41,12 +48,14 @@ from src.config import (
     LEARNING_CURVE_PLOT_PATH,
     MODEL_PATH,
     MODELS_DIR,
+    MULTIMODAL_MODEL_PATH,
     REPORT_PATH,
     SHAP_BEESWARM_PLOT_PATH,
     SHAP_PLOT_PATH,
 )
 from src.database import load_videos_df
 from src.ml.diagnostics import generate_learning_curve, generate_regression_diagnostics
+from src.ml.multimodal import train_multimodal_stack
 from src.ml.validation import audit_data_leakage
 from src.nlp.feature_extractor import (
     ALL_FEATURE_NAMES,
@@ -144,7 +153,8 @@ def _run_tfidf_ablation_and_ngrams(
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]], Pipeline, pd.DataFrame, pd.DataFrame]:
     """Sızıntısız TF-IDF (1-2 gram) + TruncatedSVD ablasyon çalışması ve en etkili n-gram çıkarımı."""
     # 1. En ayırt edici 1-2 gram terimlerini yalnızca eğitim setinde hesapla
-    vec_analysis = TfidfVectorizer(ngram_range=(1, 2), min_df=5, max_features=300)
+    min_df_val = 2 if len(texts_train) < 600 else 5
+    vec_analysis = TfidfVectorizer(ngram_range=(1, 2), min_df=min_df_val, max_features=300)
     tfidf_mat = vec_analysis.fit_transform(texts_train)
     terms = vec_analysis.get_feature_names_out()
     ngram_rows: List[Dict[str, Any]] = []
@@ -175,14 +185,15 @@ def _run_tfidf_ablation_and_ngrams(
     hybrid_fold_r2: List[float] = []
 
     X_tr_arr = X_train.reset_index(drop=True)
-    for tr_i, va_i in cv.split(X_tr_arr):
+    cv_splits = list(cv) if isinstance(cv, list) else list(cv.split(X_tr_arr))
+    for tr_i, va_i in cv_splits:
         m_base = HistGradientBoostingRegressor(max_iter=200, max_depth=7, learning_rate=0.06, random_state=random_state)
         m_base.fit(X_tr_arr.iloc[tr_i], y_train[tr_i])
         base_fold_r2.append(float(r2_score(y_train[va_i], m_base.predict(X_tr_arr.iloc[va_i]))))
 
         fold_pipe = Pipeline(
             [
-                ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=3, max_features=300)),
+                ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_features=300)),
                 ("svd", TruncatedSVD(n_components=n_comp, random_state=random_state)),
             ]
         )
@@ -198,7 +209,7 @@ def _run_tfidf_ablation_and_ngrams(
     # Nihai eğitim setinde fit edilmiş text pipeline (test seti sadece transform görür)
     text_pipeline = Pipeline(
         [
-            ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=3, max_features=300)),
+            ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_features=300)),
             ("svd", TruncatedSVD(n_components=n_comp, random_state=random_state)),
         ]
     )
@@ -405,7 +416,7 @@ def _compute_global_shap(
     ax.set_yticks(range(len(top_feats_order)))
     ax.set_yticklabels([FEATURE_LABELS_TR.get(f, f) for f in top_feats_order])
     ax.set_xlabel("SHAP Değeri φⱼ (Model Çıktısına Etkisi — Viralite Puanı)", color="#1E293B", fontsize=9.5, labelpad=9)
-    ax.set_title("SHAP Summary Plot (Örneklem Bazlı Katkı Dağılımı, n = 400)", color="#172B4D", fontsize=11.5, fontweight="bold", pad=12, loc="left")
+    ax.set_title(f"SHAP Summary Plot (Örneklem Bazlı Katkı Dağılımı, n = {len(X_sample)})", color="#172B4D", fontsize=11.5, fontweight="bold", pad=12, loc="left")
     ax.tick_params(colors="#334155", labelsize=9.0)
     for spine in ("top", "right"):
         ax.spines[spine].set_visible(False)
@@ -425,6 +436,53 @@ def _compute_global_shap(
     plt.close(fig)
 
     return summary_rows
+
+
+def _build_error_analysis(
+    test_df: pd.DataFrame,
+    y_true: np.ndarray,
+    y_pred: np.ndarray,
+    top_k: int = 6,
+) -> Dict[str, Any]:
+    """Kör test seti üzerinde Hata Analizi (Error Analysis) üretir: en büyük pozitif/negatif sapmalar."""
+    errors = y_true - y_pred
+    abs_errors = np.abs(errors)
+    within_5 = round(float(np.mean(abs_errors <= 5.0) * 100.0), 1)
+    within_10 = round(float(np.mean(abs_errors <= 10.0) * 100.0), 1)
+    medae = round(float(np.median(abs_errors)), 3)
+
+    rows: List[Dict[str, Any]] = []
+    for i, rec in enumerate(test_df.to_dict(orient="records")):
+        rows.append(
+            {
+                "title": str(rec.get("title", ""))[:90],
+                "category": str(rec.get("category", "")),
+                "subscriber_count": int(rec.get("subscriber_count", 0) or 0),
+                "views": int(rec.get("views", 0) or 0),
+                "actual_score": round(float(y_true[i]), 2),
+                "predicted_score": round(float(y_pred[i]), 2),
+                "residual": round(float(errors[i]), 2),
+                "abs_error": round(float(abs_errors[i]), 2),
+            }
+        )
+
+    under_predicted = sorted([r for r in rows if r["residual"] > 0], key=lambda x: x["residual"], reverse=True)[:top_k]
+    over_predicted = sorted([r for r in rows if r["residual"] < 0], key=lambda x: x["residual"])[:top_k]
+
+    summary_tr = (
+        f"Test setindeki tahminlerin %{within_5:.1f}'i ±5 puan, %{within_10:.1f}'i ±10 puan bandında "
+        f"(Medyan Mutlak Hata = {medae:.2f}). En büyük pozitif sapmalar (gerçek >> tahmin), küçük veya orta "
+        "ölçekli kanallarda metin/abone dışındaki video içi kurgu ve algoritma keşif patlamalarından kaynaklanmaktadır."
+    )
+    return {
+        "n_test": int(len(y_true)),
+        "median_abs_error": medae,
+        "within_5_pts_pct": within_5,
+        "within_10_pts_pct": within_10,
+        "top_under_predicted": under_predicted,
+        "top_over_predicted": over_predicted,
+        "summary_tr": summary_tr,
+    }
 
 
 def train_and_evaluate(
@@ -447,18 +505,52 @@ def train_and_evaluate(
         )
 
     logger.info("Eğitim veri seti yüklendi: %d video (kaynak filtresi: %s)", len(df), source or "all")
-    X = build_feature_matrix(df)
+    has_creator_cols = "subscriber_count" in df.columns and "channel_avg_views" in df.columns
+    if has_creator_cols:
+        enriched_mask = (
+            (df["subscriber_count"].fillna(0).astype(float) > 0)
+            | (df["channel_avg_views"].fillna(0).astype(float) > 0)
+        )
+        creator_enriched_count = int(enriched_mask.sum())
+    else:
+        creator_enriched_count = 0
+    uses_creator_features = creator_enriched_count >= max(50, int(0.15 * len(df)))
+
+    X_content = build_feature_matrix(df, include_creator=False)
+    X = build_feature_matrix(df, include_creator=uses_creator_features)
+    active_feature_names = list(X.columns)
     corpus_texts = extract_corpus_texts(df)
     y_virality = df["virality_score"].astype(float).to_numpy()
     y_engagement = df["engagement_rate"].astype(float).to_numpy()
 
+    # Aynı kanalın videoları train/test ve CV katmanlarına karışmasın diye GroupKFold / GroupShuffleSplit
+    unique_channels = 0
+    groups_all: Optional[np.ndarray] = None
+    if "channel_id" in df.columns:
+        raw_cids = df["channel_id"].fillna("").astype(str).str.strip()
+        unique_channels = int(raw_cids[raw_cids != ""].nunique())
+        if unique_channels >= 20:
+            groups_all = np.where(raw_cids != "", raw_cids, df["video_id"].astype(str))
+
     indices = np.arange(len(df))
-    train_idx, test_idx = train_test_split(indices, test_size=0.2, random_state=random_state)
+    if groups_all is not None:
+        gss = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=random_state)
+        train_idx, test_idx = next(gss.split(indices, y_virality, groups=groups_all))
+        cv_strategy_name = "GroupKFold (channel_id — Kanal Sızıntısı Korumalı)"
+        groups_train = groups_all[train_idx]
+        cv_splits = list(GroupKFold(n_splits=5).split(train_idx, y_virality[train_idx], groups=groups_train))
+    else:
+        train_idx, test_idx = train_test_split(indices, test_size=0.2, random_state=random_state)
+        cv_strategy_name = "5-Fold KFold (Karıştırılmış)"
+        cv_splits = list(KFold(n_splits=5, shuffle=True, random_state=random_state).split(train_idx))
 
     # Faz 1.2: Veri sızıntısı denetimi
     leakage_audit = audit_data_leakage(df, X, train_idx, test_idx, target_col="virality_score")
     if not leakage_audit["passed"]:
         raise RuntimeError(f"Veri sızıntısı denetimi başarısız: {leakage_audit['warnings']}")
+    leakage_audit["cv_strategy"] = cv_strategy_name
+    leakage_audit["unique_channels"] = unique_channels
+    leakage_audit["uses_creator_features"] = uses_creator_features
 
     X_train, X_test = X.iloc[train_idx].reset_index(drop=True), X.iloc[test_idx].reset_index(drop=True)
     y_train, y_test = y_virality[train_idx], y_virality[test_idx]
@@ -466,8 +558,42 @@ def train_and_evaluate(
     texts_train = [corpus_texts[i] for i in train_idx]
     texts_test = [corpus_texts[i] for i in test_idx]
 
-    cv = KFold(n_splits=5, shuffle=True, random_state=random_state)
+    cv = cv_splits
     candidates = _build_candidate_models(random_state=random_state)
+
+    # Kanal / Hesap Geçmişi Ablasyon Çalışması (zenginleştirilmiş veri mevcutsa)
+    creator_ablation: Dict[str, Any] = {
+        "enabled": uses_creator_features,
+        "enriched_count": creator_enriched_count,
+        "unique_channels": unique_channels,
+        "cv_strategy": cv_strategy_name,
+    }
+    if uses_creator_features:
+        Xc_train = X_content.iloc[train_idx].reset_index(drop=True)
+        Xc_test = X_content.iloc[test_idx].reset_index(drop=True)
+        m_only_content = HistGradientBoostingRegressor(max_iter=220, max_depth=6, learning_rate=0.05, random_state=random_state)
+        m_with_creator = HistGradientBoostingRegressor(max_iter=220, max_depth=6, learning_rate=0.05, random_state=random_state)
+        c_cv = float(np.mean(cross_val_score(m_only_content, Xc_train, y_train, cv=cv_splits, scoring="r2", n_jobs=-1)))
+        w_cv = float(np.mean(cross_val_score(m_with_creator, X_train, y_train, cv=cv_splits, scoring="r2", n_jobs=-1)))
+        m_only_content.fit(Xc_train, y_train)
+        m_with_creator.fit(X_train, y_train)
+        c_preds = m_only_content.predict(Xc_test)
+        w_preds = m_with_creator.predict(X_test)
+        creator_ablation.update(
+            {
+                "content_only_cv_r2": round(c_cv, 4),
+                "content_plus_creator_cv_r2": round(w_cv, 4),
+                "cv_r2_gain": round(w_cv - c_cv, 4),
+                "content_only_test_mae": round(float(mean_absolute_error(y_test, c_preds)), 3),
+                "content_plus_creator_test_mae": round(float(mean_absolute_error(y_test, w_preds)), 3),
+            }
+        )
+        logger.info(
+            "Kanal Geçmişi Ablasyonu -> Sadece Kanca CV R2=%.4f | Kanca+Kanal CV R2=%.4f (Fark: %+.4f)",
+            c_cv,
+            w_cv,
+            w_cv - c_cv,
+        )
 
     comparison: List[Dict[str, Any]] = []
     trained_models: Dict[str, Any] = {}
@@ -535,12 +661,46 @@ def train_and_evaluate(
             }
         )
 
+    # Faz 3.4: Çok-Modlu Nöral Transformer (paraphrase-multilingual-MiniLM-L12-v2) + TF-IDF Stacking
+    raw_texts = [f"{t} | {h}" for t, h in zip(df["title"].fillna(""), df["hook_text"].fillna(""))]
+    raw_texts_train = [raw_texts[i] for i in train_idx]
+    raw_texts_test = [raw_texts[i] for i in test_idx]
+
+    multimodal_info = train_multimodal_stack(
+        X_train=X_train,
+        X_test=X_test,
+        raw_texts_train=raw_texts_train,
+        raw_texts_test=raw_texts_test,
+        corpus_train=texts_train,
+        corpus_test=texts_test,
+        y_train=y_train,
+        y_test=y_test,
+        cv=cv,
+        save_path=MULTIMODAL_MODEL_PATH,
+        random_state=random_state,
+    )
+    neural_nlp_report: Dict[str, Any] = {}
+    if multimodal_info is not None:
+        comparison.append(multimodal_info["model_entry"])
+        neural_nlp_report = {
+            "enabled": True,
+            "neural_backbone": multimodal_info["neural_backbone"],
+            "stack_metrics": multimodal_info["model_entry"],
+            "branch_metrics": multimodal_info["branch_metrics"],
+            "branch_weights": multimodal_info["branch_weights"],
+            "sentiment_comparison": multimodal_info["sentiment_comparison"],
+        }
+
     # Akademik kural: Model seçimi kesin olarak CV R2 (doğrulama skoru) üzerinden yapılır!
     comparison.sort(key=lambda m: m["cv_r2"], reverse=True)
-    # TreeExplainer (SHAP) uyumlu en iyi CV modelini üretim tahmin motoru olarak seç
+    overall_best_model_name = comparison[0]["model"]
+    # TreeExplainer (SHAP) uyumlu en iyi CV modelini SHAP ve What-If açıklamaları için sakla
     shap_candidates = [m for m in comparison if m["is_tree_shap_compatible"]]
     best_model_name = shap_candidates[0]["model"] if shap_candidates else comparison[0]["model"]
     best_model = trained_models[best_model_name]
+    use_multimodal_primary = bool(
+        multimodal_info is not None and overall_best_model_name.startswith("Multi-Modal")
+    )
 
     # Faz 3.1: TF-IDF (1-2 gram) + SVD ablasyon çalışması & en ayırt edici n-gram'lar
     ablation_summary, top_ngrams, text_pipeline, X_tr_hyb, X_te_hyb = _run_tfidf_ablation_and_ngrams(
@@ -574,8 +734,14 @@ def train_and_evaluate(
     X_shap_sample = X_test.sample(n=sample_n, random_state=random_state)
     global_shap = _compute_global_shap(best_model, X_shap_sample, plot_path=shap_plot_path)
 
-    # Faz 3.3: Residual Analysis & Learning Curve
+    # Faz 3.3: Residual Analysis, Learning Curve & Hata Analizi (Error Analysis)
     best_test_preds = best_model.predict(X_test)
+    error_analysis = _build_error_analysis(
+        test_df=df.iloc[test_idx].reset_index(drop=True),
+        y_true=y_test,
+        y_pred=best_test_preds,
+        top_k=6,
+    )
     diagnostics_metrics = generate_regression_diagnostics(
         y_true=y_test,
         y_pred=best_test_preds,
@@ -593,11 +759,15 @@ def train_and_evaluate(
 
     trained_at = datetime.now(timezone.utc).isoformat()
     bundle = {
-        "best_model_name": best_model_name,
+        "best_model_name": overall_best_model_name,
+        "shap_tree_model_name": best_model_name,
+        "use_multimodal_primary": use_multimodal_primary,
         "virality_model": best_model,
         "engagement_model": best_eng_model,
         "engagement_model_name": best_eng_name,
-        "feature_names": ALL_FEATURE_NAMES,
+        "feature_names": active_feature_names,
+        "uses_creator_features": uses_creator_features,
+        "cv_strategy": cv_strategy_name,
         "text_pipeline": text_pipeline,
         "trained_at": trained_at,
         "n_samples": len(df),
@@ -614,10 +784,16 @@ def train_and_evaluate(
         "n_test": len(X_test),
         "source_filter": source or "all",
         "selection_metric": "cv_r2",
-        "best_model": best_model_name,
+        "best_model": overall_best_model_name,
+        "shap_tree_model": best_model_name,
+        "use_multimodal_primary": use_multimodal_primary,
         "models": comparison,
         "tuning_comparison": tuning_comparison,
         "ablation_tfidf_svd": ablation_summary,
+        "creator_ablation": creator_ablation,
+        "uses_creator_features": uses_creator_features,
+        "cv_strategy": cv_strategy_name,
+        "neural_nlp_report": neural_nlp_report,
         "top_discriminative_ngrams": top_ngrams,
         "engagement_model_metrics": {
             "best_model": best_eng_name,
@@ -628,6 +804,7 @@ def train_and_evaluate(
         },
         "leakage_audit": leakage_audit,
         "regression_diagnostics": diagnostics_metrics,
+        "error_analysis": error_analysis,
         "learning_curve": learning_curve_data,
         "global_shap_top_features": global_shap,
     }

@@ -1,0 +1,121 @@
+{
+  "generated_at": "2026-12-18T15:02:22.617089+00:00",
+  "status": "ready",
+  "seed_count": 4000,
+  "scraped_verified_count": 3746,
+  "min_required": 30,
+  "recommended_target": 500,
+  "distribution_tests": [
+    {
+      "variable": "virality_score",
+      "label_tr": "Viralite Skoru (0–100)",
+      "seed_mean": 63.567,
+      "scraped_mean": 34.626,
+      "seed_median": 64.1,
+      "scraped_median": 34.02,
+      "ks_stat": 0.7217,
+      "ks_p_value": 0.0,
+      "mw_p_value": 0.0,
+      "significantly_different": true
+    },
+    {
+      "variable": "engagement_rate",
+      "label_tr": "Etkileşim Oranı (%)",
+      "seed_mean": 8.475,
+      "scraped_mean": 2.201,
+      "seed_median": 8.515,
+      "scraped_median": 1.171,
+      "ks_stat": 0.9055,
+      "ks_p_value": 0.0,
+      "mw_p_value": 0.0,
+      "significantly_different": true
+    },
+    {
+      "variable": "log10_views",
+      "label_tr": "log10(İzlenme)",
+      "seed_mean": 4.822,
+      "scraped_mean": 3.981,
+      "seed_median": 4.832,
+      "scraped_median": 3.792,
+      "ks_stat": 0.4487,
+      "ks_p_value": 5.83e-322,
+      "mw_p_value": 1.339e-161,
+      "significantly_different": true
+    },
+    {
+      "variable": "hashtag_count",
+      "label_tr": "Hashtag Sayısı",
+      "seed_mean": 4.204,
+      "scraped_mean": 6.517,
+      "seed_median": 4.0,
+      "scraped_median": 5.0,
+      "ks_stat": 0.2069,
+      "ks_p_value": 5.833e-73,
+      "mw_p_value": 9.878e-76,
+      "significantly_different": true
+    },
+    {
+      "variable": "hook_char_len",
+      "label_tr": "Kanca Uzunluğu (krk)",
+      "seed_mean": 66.653,
+      "scraped_mean": 42.228,
+      "seed_median": 65.0,
+      "scraped_median": 41.0,
+      "ks_stat": 0.6755,
+      "ks_p_value": 0.0,
+      "mw_p_value": 0.0,
+      "significantly_different": true
+    },
+    {
+      "variable": "has_question_hook",
+      "label_tr": "Soru Kancası Oranı",
+      "seed_mean": 0.361,
+      "scraped_mean": 0.179,
+      "seed_median": 0.0,
+      "scraped_median": 0.0,
+      "ks_stat": 0.1822,
+      "ks_p_value": 1.479e-56,
+      "mw_p_value": 2.352e-72,
+      "significantly_different": true
+    }
+  ],
+  "regime_benchmarks": [
+    {
+      "regime": "Seed → Seed (Sentetik)",
+      "train_source": "seed (3200)",
+      "eval_source": "seed_test (800)",
+      "cv_r2": 0.7853,
+      "r2": 0.7884,
+      "mae": 5.119,
+      "rmse": 6.374
+    },
+    {
+      "regime": "Scraped → Scraped (Gerçek)",
+      "train_source": "scraped (2996)",
+      "eval_source": "scraped_test (750)",
+      "cv_r2": 0.1218,
+      "r2": 0.2452,
+      "mae": 8.81,
+      "rmse": 11.258
+    },
+    {
+      "regime": "Seed → Scraped (Sim-to-Real)",
+      "train_source": "seed (3200)",
+      "eval_source": "scraped_all (3746)",
+      "cv_r2": null,
+      "r2": -2.5591,
+      "mae": 19.519,
+      "rmse": 23.994
+    },
+    {
+      "regime": "Hybrid → Scraped (Birleşik)",
+      "train_source": "seed+scraped (6196)",
+      "eval_source": "scraped_test (750)",
+      "cv_r2": null,
+      "r2": 0.0947,
+      "mae": 9.287,
+      "rmse": 12.329
+    }
+  ],
+  "scientific_summary": "Gerçek (n=3746) ve sentetik (n=4000) veri setleri karşılaştırıldı. Gerçek alan içi MAE = 8.81 (R² = 0.2452), Sim-to-Real transfer MAE = 19.519 (R² = -2.5591), Hibrit (Seed+Scraped) gerçek test MAE = 9.287 olarak ölçüldü."
+}

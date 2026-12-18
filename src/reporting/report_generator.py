@@ -144,10 +144,11 @@ SINGLE_REPORT_TEMPLATE = Template(
 
   <div class="kpi-grid">
     <div class="kpi"><div class="kpi-lbl">Viralite Skoru (ŷ)</div><div class="kpi-val">{{ result.predicted_score }}/100</div></div>
+    <div class="kpi"><div class="kpi-lbl">Yüzdelik Dilim</div><div class="kpi-val">{% if result.benchmark %}Üst %{{ "%.0f"|format(result.benchmark.top_percent) }}{% else %}-{% endif %}</div></div>
     <div class="kpi"><div class="kpi-lbl">Etkileşim Oranı</div><div class="kpi-val">%{{ result.predicted_engagement_rate }}</div></div>
-    <div class="kpi"><div class="kpi-lbl">Sınıf Tahmini</div><div class="kpi-val" style="font-size:14px;">{{ cls_label }}</div></div>
-    <div class="kpi"><div class="kpi-lbl">Kanca Personası</div><div class="kpi-val" style="font-size:12.5px;">{{ persona_label }}</div></div>
+    <div class="kpi"><div class="kpi-lbl">Sınıf / Persona</div><div class="kpi-val" style="font-size:12.5px;">{{ cls_label }}</div></div>
   </div>
+  {% if result.benchmark and result.benchmark.summary_tr %}<p><strong>Referans Kıyaslaması:</strong> {{ result.benchmark.summary_tr }}</p>{% endif %}
 
   <h2>1. Karşı-Olgusal (What-If) Optimizasyon Önerileri</h2>
   {% for rec in result.recommendations %}

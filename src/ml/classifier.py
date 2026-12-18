@@ -1,10 +1,15 @@
-"""Sınıflandırma (Classification) Modülü: 3 Sınıflı Viralite + İkili ROC Analizi.
+"""Sınıflandırma (Classification) Modülü: 3 Sınıflı Viralite + Çok Dilli Transformer + İkili ROC.
 
 Veri Madenciliği ders kapsamı:
-- Çoklu sınıflandırıcı ailesi: LogisticRegression, KNeighborsClassifier, RandomForestClassifier, XGBClassifier
+- 6 sınıflandırıcı ailesi:
+  1. LogisticRegression (36 Tabular)
+  2. KNeighborsClassifier (k=15, 36 Tabular)
+  3. RandomForestClassifier (36 Tabular)
+  4. XGBClassifier (36 Tabular)
+  5. Transformer-384 (MiniLM-L12-v2 + LogisticRegression)
+  6. Transformer-384 + Tabular (Çok-Modlu LogisticRegression)
 - Sızıntısız Stratified 5-Fold CV; sınıf eşikleri yalnızca eğitim setinden (y_train) öğrenilir.
 - Metrikler: Accuracy, Macro/Weighted Precision, Recall, F1-Score, ROC-AUC, Confusion Matrix.
-- Yayın kalitesinde Confusion Matrix ve çoklu model ROC Eğrisi grafikleri.
 """
 
 from __future__ import annotations
@@ -20,6 +25,8 @@ import matplotlib
 import numpy as np
 import pandas as pd
 import seaborn as sns
+from sklearn.compose import ColumnTransformer
+from sklearn.decomposition import PCA
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
@@ -32,7 +39,13 @@ from sklearn.metrics import (
     roc_auc_score,
     roc_curve,
 )
-from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
+from sklearn.model_selection import (
+    GroupShuffleSplit,
+    StratifiedGroupKFold,
+    StratifiedKFold,
+    cross_val_score,
+    train_test_split,
+)
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -48,6 +61,7 @@ from src.config import (
 )
 from src.database import load_videos_df
 from src.nlp.feature_extractor import ALL_FEATURE_NAMES, build_feature_matrix
+from src.nlp.neural_nlp import encode_texts
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -57,7 +71,7 @@ logger = logging.getLogger(__name__)
 CLASS_LABELS = ["Düşük Viralite", "Orta Viralite", "Yüksek Viralite"]
 
 
-def _build_classifiers(random_state: int = 42, binary: bool = False) -> Dict[str, Any]:
+def _build_tabular_classifiers(random_state: int = 42, binary: bool = False) -> Dict[str, Any]:
     return {
         "LogisticRegression": Pipeline(
             [
@@ -91,8 +105,37 @@ def _build_classifiers(random_state: int = 42, binary: bool = False) -> Dict[str
     }
 
 
+def _build_neural_classifiers(n_tab: int, emb_dim: int, random_state: int = 42) -> Dict[str, Any]:
+    """384-d Transformer gömmelerini sızıntısız Pipeline içinde kullanan sınıflandırıcılar."""
+    tab_cols = list(range(n_tab))
+    emb_cols = list(range(n_tab, n_tab + emb_dim))
+    n_pca = min(32, max(8, emb_dim // 12))
+
+    return {
+        "Transformer-384 (LogReg)": Pipeline(
+            [
+                ("sel", ColumnTransformer([("emb", "passthrough", emb_cols)])),
+                ("clf", LogisticRegression(C=1.0, max_iter=1000, random_state=random_state)),
+            ]
+        ),
+        "Transformer-384 + Tabular (Hibrit)": Pipeline(
+            [
+                (
+                    "ct",
+                    ColumnTransformer(
+                        [
+                            ("tab", StandardScaler(), tab_cols),
+                            ("emb_pca", PCA(n_components=n_pca, random_state=random_state), emb_cols),
+                        ]
+                    ),
+                ),
+                ("clf", LogisticRegression(C=0.5, max_iter=1000, random_state=random_state)),
+            ]
+        ),
+    }
+
+
 def _plot_confusion_matrix(cm: np.ndarray, model_name: str, output_path: Path) -> None:
-    """Akademik yayın formatında sayı + satır yüzdeli Confusion Matrix grafiği."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     plt.rcParams["font.family"] = "DejaVu Sans"
     fig, ax = plt.subplots(figsize=(6.8, 5.4), dpi=150)
@@ -124,7 +167,7 @@ def _plot_confusion_matrix(cm: np.ndarray, model_name: str, output_path: Path) -
     ax.set_title(
         f"Karmaşıklık Matrisi (Confusion Matrix) — {model_name}",
         color="#172B4D",
-        fontsize=11.0,
+        fontsize=10.8,
         fontweight="bold",
         pad=12,
         loc="left",
@@ -136,14 +179,13 @@ def _plot_confusion_matrix(cm: np.ndarray, model_name: str, output_path: Path) -
 
 
 def _plot_roc_curves(roc_series: Dict[str, Dict[str, Any]], output_path: Path) -> None:
-    """İkili Yüksek Viralite (Üst %25) görevi için çoklu model ROC eğrileri."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     plt.rcParams["font.family"] = "DejaVu Sans"
-    fig, ax = plt.subplots(figsize=(7.2, 5.4), dpi=150)
+    fig, ax = plt.subplots(figsize=(7.6, 5.4), dpi=150)
     fig.patch.set_facecolor("#FFFFFF")
     ax.set_facecolor("#FFFFFF")
 
-    palette = ["#2563A6", "#16836B", "#C86D1F", "#475569"]
+    palette = ["#2563A6", "#16836B", "#C86D1F", "#172B4D", "#64748B", "#0E7490"]
     for idx, (name, info) in enumerate(roc_series.items()):
         color = palette[idx % len(palette)]
         ax.plot(
@@ -154,7 +196,7 @@ def _plot_roc_curves(roc_series: Dict[str, Dict[str, Any]], output_path: Path) -
             label=f"{name} (AUC = {info['auc']:.4f})",
         )
 
-    ax.plot([0, 1], [0, 1], linestyle="--", color="#94A3B8", linewidth=1.2, label="Rastgele Sınıflandırıcı (AUC = 0.50)")
+    ax.plot([0, 1], [0, 1], linestyle="--", color="#94A3B8", linewidth=1.2, label="Rastgele (AUC = 0.50)")
     ax.set_xlim(0.0, 1.0)
     ax.set_ylim(0.0, 1.02)
     ax.set_xlabel("Yanlış Pozitif Oranı (False Positive Rate)", fontsize=9.5, color="#334155")
@@ -173,7 +215,7 @@ def _plot_roc_curves(roc_series: Dict[str, Dict[str, Any]], output_path: Path) -
     for sp in ("bottom", "left"):
         ax.spines[sp].set_color("#94A3B8")
     ax.grid(linestyle=":", alpha=0.5, color="#CBD5E1")
-    ax.legend(loc="lower right", frameon=True, facecolor="#FAF9F6", edgecolor="#CBD5E1", fontsize=8.5)
+    ax.legend(loc="lower right", frameon=True, facecolor="#F4F6F9", edgecolor="#CBD5E1", fontsize=8.0)
 
     plt.tight_layout()
     fig.savefig(output_path, dpi=150, facecolor="#FFFFFF")
@@ -189,19 +231,45 @@ def train_and_evaluate_classifiers(
     roc_plot_path: Path = ROC_CURVE_PLOT_PATH,
     random_state: int = 42,
 ) -> Dict[str, Any]:
-    """3 sınıflı viralite sınıflandırıcılarını ve ikili ROC analizini eğitip raporlar."""
+    """3 sınıflı (Tabular + Çok Dilli Transformer) sınıflandırıcıları ve ikili ROC analizini eğitir."""
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     df = load_videos_df(source=source, verified_only=True, db_path=db_path)
     if len(df) < 60:
         raise ValueError(f"Sınıflandırma için en az 60 doğrulanmış video gerekli; mevcut: {len(df)}")
 
-    X = build_feature_matrix(df)
+    has_creator_cols = "subscriber_count" in df.columns and "channel_avg_views" in df.columns
+    if has_creator_cols:
+        enriched_mask = (
+            (df["subscriber_count"].fillna(0).astype(float) > 0)
+            | (df["channel_avg_views"].fillna(0).astype(float) > 0)
+        )
+        creator_enriched_count = int(enriched_mask.sum())
+    else:
+        creator_enriched_count = 0
+    uses_creator_features = creator_enriched_count >= max(50, int(0.15 * len(df)))
+
+    X = build_feature_matrix(df, include_creator=uses_creator_features)
+    active_feature_names = list(X.columns)
     y_score = df["virality_score"].astype(float).to_numpy()
 
-    indices = np.arange(len(df))
-    train_idx, test_idx = train_test_split(indices, test_size=0.2, random_state=random_state)
+    unique_channels = 0
+    groups_all: Optional[np.ndarray] = None
+    if "channel_id" in df.columns:
+        raw_cids = df["channel_id"].fillna("").astype(str).str.strip()
+        unique_channels = int(raw_cids[raw_cids != ""].nunique())
+        if unique_channels >= 20:
+            groups_all = np.where(raw_cids != "", raw_cids, df["video_id"].astype(str))
 
-    # Sızıntısız sınıf eşikleri: yalnızca y_train çeyrekleri kullanılarak hesaplanır!
+    indices = np.arange(len(df))
+    if groups_all is not None:
+        gss = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=random_state)
+        train_idx, test_idx = next(gss.split(indices, y_score, groups=groups_all))
+        cv_strategy_name = "StratifiedGroupKFold (channel_id — Kanal Sızıntısı Korumalı)"
+    else:
+        train_idx, test_idx = train_test_split(indices, test_size=0.2, random_state=random_state)
+        cv_strategy_name = "Stratified 5-Fold CV"
+
+    # Sızıntısız sınıf eşikleri: yalnızca y_train çeyrekleri kullanılarak hesaplanır
     q33, q67 = np.quantile(y_score[train_idx], [1.0 / 3.0, 2.0 / 3.0])
     q75 = float(np.quantile(y_score[train_idx], 0.75))
 
@@ -216,19 +284,34 @@ def train_and_evaluate_classifiers(
     X_train = X.iloc[train_idx].reset_index(drop=True)
     X_test = X.iloc[test_idx].reset_index(drop=True)
 
-    skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=random_state)
-    multi_models = _build_classifiers(random_state=random_state, binary=False)
+    # Opsiyonel Çok Dilli Transformer gömmeleri (mevcutsa otomatik dahil edilir)
+    raw_texts = [f"{t} | {h}" for t, h in zip(df["title"].fillna(""), df["hook_text"].fillna(""))]
+    all_emb = encode_texts(raw_texts)
+    X_tr_comb = np.hstack([X_train.to_numpy(dtype=float), all_emb[train_idx]]) if all_emb is not None else None
+    X_te_comb = np.hstack([X_test.to_numpy(dtype=float), all_emb[test_idx]]) if all_emb is not None else None
+
+    if groups_all is not None:
+        groups_train = groups_all[train_idx]
+        skf = list(StratifiedGroupKFold(n_splits=5).split(X_train, y_train_3, groups=groups_train))
+    else:
+        skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=random_state)
+    multi_models = _build_tabular_classifiers(random_state=random_state, binary=False)
+    neural_models = (
+        _build_neural_classifiers(X_train.shape[1], all_emb.shape[1], random_state=random_state)
+        if all_emb is not None
+        else {}
+    )
 
     comparison: List[Dict[str, Any]] = []
     trained_multi: Dict[str, Any] = {}
+    requires_emb_map: Dict[str, bool] = {}
     test_preds_map: Dict[str, np.ndarray] = {}
-    test_proba_map: Dict[str, np.ndarray] = {}
 
-    for name, clf in multi_models.items():
-        cv_f1 = cross_val_score(clf, X_train, y_train_3, cv=skf, scoring="f1_macro", n_jobs=-1)
-        clf.fit(X_train, y_train_3)
-        preds = clf.predict(X_test)
-        proba = clf.predict_proba(X_test)
+    def _eval_3class(name: str, clf: Any, Xtr: Any, Xte: Any, uses_emb: bool) -> None:
+        cv_f1 = cross_val_score(clf, Xtr, y_train_3, cv=skf, scoring="f1_macro", n_jobs=1 if uses_emb else -1)
+        clf.fit(Xtr, y_train_3)
+        preds = clf.predict(Xte)
+        proba = clf.predict_proba(Xte)
 
         acc = float(accuracy_score(y_test_3, preds))
         prec_m = float(precision_score(y_test_3, preds, average="macro", zero_division=0))
@@ -238,8 +321,8 @@ def train_and_evaluate_classifiers(
         auc_ovr = float(roc_auc_score(y_test_3, proba, multi_class="ovr", average="macro"))
 
         trained_multi[name] = clf
+        requires_emb_map[name] = uses_emb
         test_preds_map[name] = preds
-        test_proba_map[name] = proba
         comparison.append(
             {
                 "model": name,
@@ -251,9 +334,17 @@ def train_and_evaluate_classifiers(
                 "macro_f1": round(f1_m, 4),
                 "weighted_f1": round(f1_w, 4),
                 "roc_auc_ovr": round(auc_ovr, 4),
+                "uses_transformer_embeddings": uses_emb,
             }
         )
-        logger.info("Sınıflandırıcı %-22s -> CV Macro-F1=%.4f | Test Acc=%.4f | AUC=%.4f", name, np.mean(cv_f1), acc, auc_ovr)
+        logger.info("Sınıflandırıcı %-34s -> CV Macro-F1=%.4f | Test Acc=%.4f | AUC=%.4f", name, np.mean(cv_f1), acc, auc_ovr)
+
+    for name, clf in multi_models.items():
+        _eval_3class(name, clf, X_train, X_test, uses_emb=False)
+
+    if X_tr_comb is not None and X_te_comb is not None:
+        for name, clf in neural_models.items():
+            _eval_3class(name, clf, X_tr_comb, X_te_comb, uses_emb=True)
 
     # Akademik kural: En iyi sınıflandırıcı CV Macro-F1'e göre seçilir
     comparison.sort(key=lambda m: m["cv_macro_f1"], reverse=True)
@@ -282,13 +373,14 @@ def train_and_evaluate_classifiers(
         for lbl in CLASS_LABELS
     ]
 
-    # İkili Yüksek Viralite (Üst %25) ROC analizi
-    bin_models = _build_classifiers(random_state=random_state, binary=True)
+    # İkili Yüksek Viralite (Üst %25) ROC analizi (Tabular + Transformer)
+    bin_models = _build_tabular_classifiers(random_state=random_state, binary=True)
     roc_plot_data: Dict[str, Dict[str, Any]] = {}
     binary_summary: List[Dict[str, Any]] = []
-    for name, bclf in bin_models.items():
-        bclf.fit(X_train, y_train_bin)
-        b_proba = bclf.predict_proba(X_test)[:, 1]
+
+    def _eval_bin(name: str, bclf: Any, Xtr: Any, Xte: Any) -> None:
+        bclf.fit(Xtr, y_train_bin)
+        b_proba = bclf.predict_proba(Xte)[:, 1]
         b_pred = (b_proba >= 0.5).astype(int)
         fpr, tpr, _ = roc_curve(y_test_bin, b_proba)
         auc_val = float(roc_auc_score(y_test_bin, b_proba))
@@ -301,6 +393,15 @@ def train_and_evaluate_classifiers(
                 "binary_accuracy": round(float(accuracy_score(y_test_bin, b_pred)), 4),
             }
         )
+
+    for name, bclf in bin_models.items():
+        _eval_bin(name, bclf, X_train, X_test)
+
+    if X_tr_comb is not None and X_te_comb is not None:
+        bin_neural = _build_neural_classifiers(X_train.shape[1], all_emb.shape[1], random_state=random_state)
+        for name, bclf in bin_neural.items():
+            _eval_bin(name, bclf, X_tr_comb, X_te_comb)
+
     binary_summary.sort(key=lambda r: r["binary_auc"], reverse=True)
     _plot_roc_curves(roc_plot_data, roc_plot_path)
 
@@ -308,9 +409,16 @@ def train_and_evaluate_classifiers(
     bundle = {
         "best_model_name": best_name,
         "classifier": best_clf,
+        "requires_embeddings": requires_emb_map[best_name],
         "class_labels": CLASS_LABELS,
-        "thresholds": {"low_med": round(float(q33), 2), "med_high": round(float(q67), 2), "top25_binary": round(float(q75), 2)},
-        "feature_names": ALL_FEATURE_NAMES,
+        "thresholds": {
+            "low_med": round(float(q33), 2),
+            "med_high": round(float(q67), 2),
+            "top25_binary": round(float(q75), 2),
+        },
+        "feature_names": active_feature_names,
+        "uses_creator_features": uses_creator_features,
+        "cv_strategy": cv_strategy_name,
         "trained_at": trained_at,
     }
     joblib.dump(bundle, classifier_path)
@@ -320,7 +428,10 @@ def train_and_evaluate_classifiers(
         "n_samples": len(df),
         "source_filter": source or "all",
         "selection_metric": "cv_macro_f1",
+        "cv_strategy": cv_strategy_name,
+        "uses_creator_features": uses_creator_features,
         "best_model": best_name,
+        "uses_transformer_embeddings": requires_emb_map[best_name],
         "class_labels": CLASS_LABELS,
         "thresholds": bundle["thresholds"],
         "models": comparison,

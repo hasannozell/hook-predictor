@@ -17,6 +17,7 @@ from src.mining.association_rules import run_association_mining
 from src.mining.clustering import run_clustering_analysis
 from src.mining.eda import run_eda_analysis
 from src.ml.classifier import train_and_evaluate_classifiers
+from src.ml.source_comparison import run_source_comparison
 from src.ml.trainer import train_and_evaluate
 from src.scraper.dataset_builder import seed_database
 
@@ -33,9 +34,10 @@ def main() -> None:
         default="all",
         help="Eğitimde kullanılacak veri kaynağı filtresi (all / scraped / seed)",
     )
-    parser.add_argument("--scrape", action="store_true", help="SeleniumBase ile canlı YouTube Shorts kazımayı çalıştır")
+    parser.add_argument("--scrape", action="store_true", help="Canlı YouTube Shorts kazımayı çalıştır")
+    parser.add_argument("--scrape-mode", choices=["http", "selenium", "hybrid"], default="http", help="Kazıma modu")
     parser.add_argument("--max-per-query", type=int, default=25, help="Canlı kazımada sorgu başına video limiti")
-    parser.add_argument("--fetch-details", action="store_true", help="Kazımada detay sayfasından gerçek beğeni/yorum çek")
+    parser.add_argument("--fetch-details", action="store_true", default=True, help="Detay sayfasından gerçek beğeni/yorum çek")
     parser.add_argument("--retrain-only", action="store_true", help="Yeni veri üretmeden mevcut DB ile boru hattını çalıştır")
     args = parser.parse_args()
 
@@ -44,9 +46,13 @@ def main() -> None:
     if args.scrape:
         from src.scraper.youtube_shorts_scraper import scrape_youtube_shorts
 
-        logger.info("Faz 1: SeleniumBase ile herkese açık YouTube Shorts kazıma başlatılıyor...")
-        scraped = scrape_youtube_shorts(max_per_query=args.max_per_query, fetch_details=args.fetch_details)
-        logger.info("Canlı kazımadan %d video kaydedildi.", scraped)
+        logger.info("Faz 1: Herkese açık YouTube Shorts kazıma başlatılıyor (mod=%s)...", args.scrape_mode)
+        scrape_res = scrape_youtube_shorts(
+            max_per_query=args.max_per_query,
+            mode=args.scrape_mode,
+            fetch_details=args.fetch_details,
+        )
+        logger.info("Canlı kazıma özeti: %s", scrape_res)
 
     if not args.retrain_only and args.source != "scraped":
         stats = get_video_stats()
@@ -66,9 +72,13 @@ def main() -> None:
     logger.info("Faz 4/5: Sınıflandırma (4 model ailesi + Confusion Matrix + ROC-AUC)...")
     cls_rep = train_and_evaluate_classifiers(source=source_arg)
 
-    logger.info("Faz 5/5: K-Means Kümeleme (PCA/Silhouette) ve Apriori Birliktelik Kuralları...")
+    logger.info("Faz 5/6: K-Means Kümeleme (PCA/Silhouette) ve Apriori Birliktelik Kuralları...")
     clu_rep = run_clustering_analysis(source=source_arg)
     assoc_rep = run_association_mining(source=source_arg)
+
+    logger.info("Faz 6/6: Gerçek (scraped) vs. Sentetik (seed) Kıyaslama ve Sim-to-Real Analizi...")
+    comp_rep = run_source_comparison()
+    logger.info("Kaynak kıyaslama durumu: %s (scraped=%d, seed=%d)", comp_rep["status"], comp_rep["scraped_verified_count"], comp_rep["seed_count"])
 
     logger.info("=== VERİ MADENCİLİĞİ BORU HATTI TAMAMLANDI ===")
     logger.info("Toplam video: %d | Veri kaynakları: %s", reg_rep["n_samples"], eda_rep["source_counts"])

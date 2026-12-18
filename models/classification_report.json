@@ -1,129 +1,172 @@
 {
-  "trained_at": "2026-12-17T19:32:53.634502+00:00",
-  "n_samples": 4000,
-  "source_filter": "all",
+  "trained_at": "2026-12-18T15:02:18.964282+00:00",
+  "n_samples": 3746,
+  "source_filter": "scraped",
   "selection_metric": "cv_macro_f1",
-  "best_model": "LogisticRegression",
+  "cv_strategy": "StratifiedGroupKFold (channel_id — Kanal Sızıntısı Korumalı)",
+  "uses_creator_features": true,
+  "best_model": "RandomForestClassifier",
+  "uses_transformer_embeddings": false,
   "class_labels": [
     "Düşük Viralite",
     "Orta Viralite",
     "Yüksek Viralite"
   ],
   "thresholds": {
-    "low_med": 57.37,
-    "med_high": 70.82,
-    "top25_binary": 74.47
+    "low_med": 27.79,
+    "med_high": 40.3,
+    "top25_binary": 43.66
   },
   "models": [
     {
-      "model": "LogisticRegression",
-      "cv_macro_f1": 0.7236,
-      "cv_macro_f1_std": 0.0119,
-      "test_accuracy": 0.7438,
-      "macro_precision": 0.7468,
-      "macro_recall": 0.7493,
-      "macro_f1": 0.7479,
-      "weighted_f1": 0.7428,
-      "roc_auc_ovr": 0.8916
-    },
-    {
       "model": "RandomForestClassifier",
-      "cv_macro_f1": 0.711,
-      "cv_macro_f1_std": 0.0164,
-      "test_accuracy": 0.7362,
-      "macro_precision": 0.7382,
-      "macro_recall": 0.7455,
-      "macro_f1": 0.7411,
-      "weighted_f1": 0.734,
-      "roc_auc_ovr": 0.8897
+      "cv_macro_f1": 0.6195,
+      "cv_macro_f1_std": 0.0067,
+      "test_accuracy": 0.6557,
+      "macro_precision": 0.6492,
+      "macro_recall": 0.6601,
+      "macro_f1": 0.6521,
+      "weighted_f1": 0.6498,
+      "roc_auc_ovr": 0.8353,
+      "uses_transformer_embeddings": false
     },
     {
       "model": "XGBClassifier",
-      "cv_macro_f1": 0.7071,
-      "cv_macro_f1_std": 0.0131,
-      "test_accuracy": 0.7362,
-      "macro_precision": 0.7382,
-      "macro_recall": 0.7428,
-      "macro_f1": 0.7401,
-      "weighted_f1": 0.7346,
-      "roc_auc_ovr": 0.8979
+      "cv_macro_f1": 0.6177,
+      "cv_macro_f1_std": 0.0149,
+      "test_accuracy": 0.6478,
+      "macro_precision": 0.6414,
+      "macro_recall": 0.6518,
+      "macro_f1": 0.6443,
+      "weighted_f1": 0.6421,
+      "roc_auc_ovr": 0.8267,
+      "uses_transformer_embeddings": false
+    },
+    {
+      "model": "LogisticRegression",
+      "cv_macro_f1": 0.6044,
+      "cv_macro_f1_std": 0.0139,
+      "test_accuracy": 0.6452,
+      "macro_precision": 0.6363,
+      "macro_recall": 0.6486,
+      "macro_f1": 0.638,
+      "weighted_f1": 0.6358,
+      "roc_auc_ovr": 0.8166,
+      "uses_transformer_embeddings": false
+    },
+    {
+      "model": "Transformer-384 + Tabular (Hibrit)",
+      "cv_macro_f1": 0.5941,
+      "cv_macro_f1_std": 0.0109,
+      "test_accuracy": 0.6452,
+      "macro_precision": 0.6372,
+      "macro_recall": 0.6486,
+      "macro_f1": 0.6391,
+      "weighted_f1": 0.6369,
+      "roc_auc_ovr": 0.8117,
+      "uses_transformer_embeddings": true
     },
     {
       "model": "KNeighbors (k=15)",
-      "cv_macro_f1": 0.6619,
-      "cv_macro_f1_std": 0.0154,
-      "test_accuracy": 0.6663,
-      "macro_precision": 0.6685,
-      "macro_recall": 0.6776,
-      "macro_f1": 0.6722,
-      "weighted_f1": 0.6642,
-      "roc_auc_ovr": 0.8419
+      "cv_macro_f1": 0.5163,
+      "cv_macro_f1_std": 0.0138,
+      "test_accuracy": 0.5177,
+      "macro_precision": 0.5215,
+      "macro_recall": 0.5212,
+      "macro_f1": 0.5187,
+      "weighted_f1": 0.518,
+      "roc_auc_ovr": 0.6986,
+      "uses_transformer_embeddings": false
+    },
+    {
+      "model": "Transformer-384 (LogReg)",
+      "cv_macro_f1": 0.4347,
+      "cv_macro_f1_std": 0.0114,
+      "test_accuracy": 0.4915,
+      "macro_precision": 0.4874,
+      "macro_recall": 0.4934,
+      "macro_f1": 0.4862,
+      "weighted_f1": 0.4859,
+      "roc_auc_ovr": 0.6686,
+      "uses_transformer_embeddings": true
     }
   ],
   "per_class_metrics": [
     {
       "class_name": "Düşük Viralite",
-      "precision": 0.793,
-      "recall": 0.8248,
-      "f1_score": 0.8086,
-      "support": 274
+      "precision": 0.6767,
+      "recall": 0.786,
+      "f1_score": 0.7273,
+      "support": 229
     },
     {
       "class_name": "Orta Viralite",
-      "precision": 0.6757,
-      "recall": 0.6515,
-      "f1_score": 0.6633,
-      "support": 307
+      "precision": 0.5545,
+      "recall": 0.4674,
+      "f1_score": 0.5073,
+      "support": 261
     },
     {
       "class_name": "Yüksek Viralite",
-      "precision": 0.7717,
-      "recall": 0.7717,
-      "f1_score": 0.7717,
-      "support": 219
+      "precision": 0.7164,
+      "recall": 0.7269,
+      "f1_score": 0.7216,
+      "support": 271
     }
   ],
   "confusion_matrix": [
     [
-      226,
-      46,
-      2
+      180,
+      40,
+      9
     ],
     [
-      59,
-      200,
-      48
+      70,
+      122,
+      69
     ],
     [
-      0,
-      50,
-      169
+      16,
+      58,
+      197
     ]
   ],
   "binary_high_virality_models": [
     {
       "model": "XGBClassifier",
-      "binary_auc": 0.9509,
-      "binary_f1": 0.7403,
-      "binary_accuracy": 0.9
-    },
-    {
-      "model": "RandomForestClassifier",
-      "binary_auc": 0.9495,
-      "binary_f1": 0.7459,
-      "binary_accuracy": 0.9038
+      "binary_auc": 0.866,
+      "binary_f1": 0.6351,
+      "binary_accuracy": 0.8279
     },
     {
       "model": "LogisticRegression",
-      "binary_auc": 0.9469,
-      "binary_f1": 0.719,
-      "binary_accuracy": 0.8925
+      "binary_auc": 0.8641,
+      "binary_f1": 0.6023,
+      "binary_accuracy": 0.816
+    },
+    {
+      "model": "RandomForestClassifier",
+      "binary_auc": 0.8616,
+      "binary_f1": 0.5952,
+      "binary_accuracy": 0.8213
+    },
+    {
+      "model": "Transformer-384 + Tabular (Hibrit)",
+      "binary_auc": 0.8614,
+      "binary_f1": 0.5955,
+      "binary_accuracy": 0.8108
     },
     {
       "model": "KNeighbors (k=15)",
-      "binary_auc": 0.9151,
-      "binary_f1": 0.6335,
-      "binary_accuracy": 0.8712
+      "binary_auc": 0.7498,
+      "binary_f1": 0.3,
+      "binary_accuracy": 0.7608
+    },
+    {
+      "model": "Transformer-384 (LogReg)",
+      "binary_auc": 0.6808,
+      "binary_f1": 0.0717,
+      "binary_accuracy": 0.728
     }
   ]
 }

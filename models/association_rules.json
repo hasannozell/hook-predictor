@@ -1,589 +1,114 @@
 {
-  "generated_at": "2026-12-17T19:32:58.364538+00:00",
-  "n_transactions": 4000,
-  "source_filter": "all",
+  "generated_at": "2026-12-18T15:02:22.553157+00:00",
+  "n_transactions": 3746,
+  "source_filter": "scraped",
   "algorithm": "Apriori",
   "params": {
     "min_support": 0.05,
-    "min_confidence": 0.5,
+    "min_confidence": 0.42,
     "min_lift": 1.15,
     "max_itemset_len": 4
   },
-  "n_frequent_itemsets": 530,
-  "total_rules_found": 127,
+  "n_frequent_itemsets": 78,
+  "total_rules_found": 5,
   "item_supports": [
     {
       "item": "İdeal Kanca Uzunluğu (35-95)",
-      "support": 0.9663,
-      "count": 3865
-    },
-    {
-      "item": "Merak Tetikleyici",
-      "support": 0.6813,
-      "count": 2725
-    },
-    {
-      "item": "İdeal Hashtag (3-5)",
-      "support": 0.487,
-      "count": 1948
-    },
-    {
-      "item": "Emoji Kullanımı",
-      "support": 0.48,
-      "count": 1920
-    },
-    {
-      "item": "Güçlü Duygu Yoğunluğu",
-      "support": 0.4105,
-      "count": 1642
-    },
-    {
-      "item": "İzleyiciye Hitap (Sen)",
-      "support": 0.3925,
-      "count": 1570
-    },
-    {
-      "item": "Sayı/Liste Kancası",
-      "support": 0.384,
-      "count": 1536
-    },
-    {
-      "item": "Soru Kancası",
-      "support": 0.3608,
-      "count": 1443
-    },
-    {
-      "item": "Yüksek Viralite (Üst %33)",
-      "support": 0.3335,
-      "count": 1334
-    },
-    {
-      "item": "Düşük Viralite (Alt %33)",
-      "support": 0.3335,
-      "count": 1334
+      "support": 0.6401,
+      "count": 2398
     },
     {
       "item": "Aşırı Hashtag (>5)",
-      "support": 0.2642,
-      "count": 1057
+      "support": 0.4597,
+      "count": 1722
     },
     {
-      "item": "Aciliyet İfadesi",
-      "support": 0.2263,
-      "count": 905
+      "item": "Emoji Kullanımı",
+      "support": 0.4285,
+      "count": 1605
+    },
+    {
+      "item": "İdeal Hashtag (3-5)",
+      "support": 0.355,
+      "count": 1330
+    },
+    {
+      "item": "Yüksek Viralite (Üst %33)",
+      "support": 0.3334,
+      "count": 1249
+    },
+    {
+      "item": "Düşük Viralite (Alt %33)",
+      "support": 0.3334,
+      "count": 1249
     },
     {
       "item": "Ölü Saat (02-06)",
-      "support": 0.2107,
-      "count": 843
+      "support": 0.2947,
+      "count": 1104
     },
     {
-      "item": "Akşam Prime-Time (18-22)",
-      "support": 0.2015,
-      "count": 806
+      "item": "Sayı/Liste Kancası",
+      "support": 0.2723,
+      "count": 1020
+    },
+    {
+      "item": "Soru Kancası",
+      "support": 0.1786,
+      "count": 669
+    },
+    {
+      "item": "Merak Tetikleyici",
+      "support": 0.1249,
+      "count": 468
     },
     {
       "item": "Öğle Zirvesi (12-14)",
-      "support": 0.1373,
-      "count": 549
+      "support": 0.0844,
+      "count": 316
     },
     {
       "item": "Hashtag Yok (0)",
-      "support": 0.0555,
-      "count": 222
+      "support": 0.0777,
+      "count": 291
+    },
+    {
+      "item": "Akşam Prime-Time (18-22)",
+      "support": 0.0537,
+      "count": 201
+    },
+    {
+      "item": "Güçlü Duygu Yoğunluğu",
+      "support": 0.0342,
+      "count": 128
+    },
+    {
+      "item": "İzleyiciye Hitap (Sen)",
+      "support": 0.027,
+      "count": 101
+    },
+    {
+      "item": "Aciliyet İfadesi",
+      "support": 0.0136,
+      "count": 51
     }
   ],
-  "high_virality_rules": [
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Güçlü Duygu Yoğunluğu",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0658,
-      "confidence": 0.8946,
-      "lift": 2.682,
-      "leverage": 0.0412,
-      "conviction": 6.321,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Soru Kancası"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0548,
-      "confidence": 0.8866,
-      "lift": 2.659,
-      "leverage": 0.0342,
-      "conviction": 5.879,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Güçlü Duygu Yoğunluğu",
-        "Soru Kancası"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0548,
-      "confidence": 0.8866,
-      "lift": 2.659,
-      "leverage": 0.0342,
-      "conviction": 5.879,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Soru Kancası",
-        "İzleyiciye Hitap (Sen)"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Soru Kancası + İzleyiciye Hitap (Sen)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Soru Kancası + İzleyiciye Hitap (Sen)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0548,
-      "confidence": 0.8866,
-      "lift": 2.659,
-      "leverage": 0.0342,
-      "conviction": 5.879,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Soru Kancası",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Soru Kancası + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Soru Kancası + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0548,
-      "confidence": 0.8866,
-      "lift": 2.659,
-      "leverage": 0.0342,
-      "conviction": 5.879,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Merak Tetikleyici",
-        "Soru Kancası"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Merak Tetikleyici + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Merak Tetikleyici + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0548,
-      "confidence": 0.8866,
-      "lift": 2.659,
-      "leverage": 0.0342,
-      "conviction": 5.879,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Sayı/Liste Kancası",
-        "Soru Kancası"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Sayı/Liste Kancası + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Sayı/Liste Kancası + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0548,
-      "confidence": 0.8866,
-      "lift": 2.659,
-      "leverage": 0.0342,
-      "conviction": 5.879,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Sayı/Liste Kancası",
-        "Soru Kancası",
-        "İzleyiciye Hitap (Sen)"
-      ],
-      "antecedent_str": "Sayı/Liste Kancası + Soru Kancası + İzleyiciye Hitap (Sen)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Sayı/Liste Kancası + Soru Kancası + İzleyiciye Hitap (Sen)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0563,
-      "confidence": 0.8721,
-      "lift": 2.615,
-      "leverage": 0.0347,
-      "conviction": 5.211,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Güçlü Duygu Yoğunluğu",
-        "Sayı/Liste Kancası",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0715,
-      "confidence": 0.8667,
-      "lift": 2.599,
-      "leverage": 0.044,
-      "conviction": 4.999,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Güçlü Duygu Yoğunluğu",
-        "Sayı/Liste Kancası",
-        "Soru Kancası"
-      ],
-      "antecedent_str": "Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.062,
-      "confidence": 0.8493,
-      "lift": 2.547,
-      "leverage": 0.0377,
-      "conviction": 4.423,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Sayı/Liste Kancası",
-        "Soru Kancası",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Sayı/Liste Kancası + Soru Kancası + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Sayı/Liste Kancası + Soru Kancası + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0885,
-      "confidence": 0.8449,
-      "lift": 2.533,
-      "leverage": 0.0536,
-      "conviction": 4.296,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "Merak Tetikleyici",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + Merak Tetikleyici + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + Merak Tetikleyici + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0585,
-      "confidence": 0.8357,
-      "lift": 2.506,
-      "leverage": 0.0352,
-      "conviction": 4.057,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "İdeal Hashtag (3-5)",
-        "İzleyiciye Hitap (Sen)"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + İdeal Hashtag (3-5) + İzleyiciye Hitap (Sen)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + İdeal Hashtag (3-5) + İzleyiciye Hitap (Sen)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.058,
-      "confidence": 0.8345,
-      "lift": 2.502,
-      "leverage": 0.0348,
-      "conviction": 4.028,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "Merak Tetikleyici",
-        "Sayı/Liste Kancası"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + Merak Tetikleyici + Sayı/Liste Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + Merak Tetikleyici + Sayı/Liste Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0548,
-      "confidence": 0.8295,
-      "lift": 2.487,
-      "leverage": 0.0327,
-      "conviction": 3.91,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Sayı/Liste Kancası",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Sayı/Liste Kancası + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Sayı/Liste Kancası + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.073,
-      "confidence": 0.8272,
-      "lift": 2.48,
-      "leverage": 0.0436,
-      "conviction": 3.857,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Sayı/Liste Kancası",
-        "İdeal Hashtag (3-5)",
-        "İzleyiciye Hitap (Sen)"
-      ],
-      "antecedent_str": "Sayı/Liste Kancası + İdeal Hashtag (3-5) + İzleyiciye Hitap (Sen)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Sayı/Liste Kancası + İdeal Hashtag (3-5) + İzleyiciye Hitap (Sen)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0585,
-      "confidence": 0.8182,
-      "lift": 2.453,
-      "leverage": 0.0347,
-      "conviction": 3.666,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "Sayı/Liste Kancası"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + Sayı/Liste Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + Sayı/Liste Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0645,
-      "confidence": 0.8165,
-      "lift": 2.448,
-      "leverage": 0.0382,
-      "conviction": 3.631,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "Sayı/Liste Kancası",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + Sayı/Liste Kancası + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + Sayı/Liste Kancası + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0645,
-      "confidence": 0.8165,
-      "lift": 2.448,
-      "leverage": 0.0382,
-      "conviction": 3.631,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Güçlü Duygu Yoğunluğu",
-        "Soru Kancası",
-        "İzleyiciye Hitap (Sen)"
-      ],
-      "antecedent_str": "Güçlü Duygu Yoğunluğu + Soru Kancası + İzleyiciye Hitap (Sen)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Güçlü Duygu Yoğunluğu + Soru Kancası + İzleyiciye Hitap (Sen)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0625,
-      "confidence": 0.8143,
-      "lift": 2.442,
-      "leverage": 0.0369,
-      "conviction": 3.59,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0875,
-      "confidence": 0.8102,
-      "lift": 2.429,
-      "leverage": 0.0515,
-      "conviction": 3.511,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "İdeal Hashtag (3-5)",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + İdeal Hashtag (3-5) + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + İdeal Hashtag (3-5) + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0875,
-      "confidence": 0.8102,
-      "lift": 2.429,
-      "leverage": 0.0515,
-      "conviction": 3.511,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Merak Tetikleyici",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Merak Tetikleyici + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Merak Tetikleyici + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0875,
-      "confidence": 0.8102,
-      "lift": 2.429,
-      "leverage": 0.0515,
-      "conviction": 3.511,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Merak Tetikleyici",
-        "Soru Kancası",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Merak Tetikleyici + Soru Kancası + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Merak Tetikleyici + Soru Kancası + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1,
-      "confidence": 0.8081,
-      "lift": 2.423,
-      "leverage": 0.0587,
-      "conviction": 3.473,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "Soru Kancası"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.061,
-      "confidence": 0.8026,
-      "lift": 2.407,
-      "leverage": 0.0357,
-      "conviction": 3.377,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "Soru Kancası",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + Soru Kancası + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + Soru Kancası + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.061,
-      "confidence": 0.8026,
-      "lift": 2.407,
-      "leverage": 0.0357,
-      "conviction": 3.377,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Merak Tetikleyici",
-        "Sayı/Liste Kancası",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Merak Tetikleyici + Sayı/Liste Kancası + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Merak Tetikleyici + Sayı/Liste Kancası + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1222,
-      "confidence": 0.7951,
-      "lift": 2.384,
-      "leverage": 0.071,
-      "conviction": 3.253,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Güçlü Duygu Yoğunluğu",
-        "Merak Tetikleyici",
-        "Soru Kancası"
-      ],
-      "antecedent_str": "Güçlü Duygu Yoğunluğu + Merak Tetikleyici + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Güçlü Duygu Yoğunluğu + Merak Tetikleyici + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0693,
-      "confidence": 0.7914,
-      "lift": 2.373,
-      "leverage": 0.0401,
-      "conviction": 3.196,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Emoji Kullanımı",
-        "Sayı/Liste Kancası",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Emoji Kullanımı + Sayı/Liste Kancası + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Emoji Kullanımı + Sayı/Liste Kancası + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0783,
-      "confidence": 0.7904,
-      "lift": 2.37,
-      "leverage": 0.0452,
-      "conviction": 3.18,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Sayı/Liste Kancası",
-        "İdeal Hashtag (3-5)",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Sayı/Liste Kancası + İdeal Hashtag (3-5) + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Sayı/Liste Kancası + İdeal Hashtag (3-5) + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1422,
-      "confidence": 0.7679,
-      "lift": 2.302,
-      "leverage": 0.0805,
-      "conviction": 2.871,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Sayı/Liste Kancası",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Sayı/Liste Kancası + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Sayı/Liste Kancası + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1422,
-      "confidence": 0.7668,
-      "lift": 2.299,
-      "leverage": 0.0804,
-      "conviction": 2.859,
-      "antecedent_len": 2
-    }
-  ],
+  "high_virality_rules": [],
   "low_virality_rules": [
     {
       "antecedents": [
-        "Aşırı Hashtag (>5)"
+        "Soru Kancası",
+        "İdeal Kanca Uzunluğu (35-95)"
       ],
-      "antecedent_str": "Aşırı Hashtag (>5)",
+      "antecedent_str": "Soru Kancası + İdeal Kanca Uzunluğu (35-95)",
       "consequent": "Düşük Viralite (Alt %33)",
-      "rule_str": "Aşırı Hashtag (>5)  ⇒  Düşük Viralite (Alt %33)",
-      "support": 0.1618,
-      "confidence": 0.6121,
-      "lift": 1.835,
-      "leverage": 0.0736,
-      "conviction": 1.718,
-      "antecedent_len": 1
+      "rule_str": "Soru Kancası + İdeal Kanca Uzunluğu (35-95)  ⇒  Düşük Viralite (Alt %33)",
+      "support": 0.0627,
+      "confidence": 0.4554,
+      "lift": 1.366,
+      "leverage": 0.0168,
+      "conviction": 1.224,
+      "antecedent_len": 2
     },
     {
       "antecedents": [
@@ -593,26 +118,26 @@
       "antecedent_str": "Aşırı Hashtag (>5) + İdeal Kanca Uzunluğu (35-95)",
       "consequent": "Düşük Viralite (Alt %33)",
       "rule_str": "Aşırı Hashtag (>5) + İdeal Kanca Uzunluğu (35-95)  ⇒  Düşük Viralite (Alt %33)",
-      "support": 0.1517,
-      "confidence": 0.5969,
-      "lift": 1.79,
-      "leverage": 0.067,
-      "conviction": 1.653,
+      "support": 0.1319,
+      "confidence": 0.4524,
+      "lift": 1.357,
+      "leverage": 0.0347,
+      "conviction": 1.217,
       "antecedent_len": 2
     },
     {
       "antecedents": [
         "Aşırı Hashtag (>5)",
-        "Emoji Kullanımı"
+        "Sayı/Liste Kancası"
       ],
-      "antecedent_str": "Aşırı Hashtag (>5) + Emoji Kullanımı",
+      "antecedent_str": "Aşırı Hashtag (>5) + Sayı/Liste Kancası",
       "consequent": "Düşük Viralite (Alt %33)",
-      "rule_str": "Aşırı Hashtag (>5) + Emoji Kullanımı  ⇒  Düşük Viralite (Alt %33)",
-      "support": 0.0742,
-      "confidence": 0.5858,
-      "lift": 1.757,
-      "leverage": 0.032,
-      "conviction": 1.609,
+      "rule_str": "Aşırı Hashtag (>5) + Sayı/Liste Kancası  ⇒  Düşük Viralite (Alt %33)",
+      "support": 0.0545,
+      "confidence": 0.4304,
+      "lift": 1.291,
+      "leverage": 0.0123,
+      "conviction": 1.17,
       "antecedent_len": 2
     },
     {
@@ -624,1098 +149,103 @@
       "antecedent_str": "Aşırı Hashtag (>5) + Emoji Kullanımı + İdeal Kanca Uzunluğu (35-95)",
       "consequent": "Düşük Viralite (Alt %33)",
       "rule_str": "Aşırı Hashtag (>5) + Emoji Kullanımı + İdeal Kanca Uzunluğu (35-95)  ⇒  Düşük Viralite (Alt %33)",
-      "support": 0.0717,
-      "confidence": 0.5775,
-      "lift": 1.732,
-      "leverage": 0.0303,
-      "conviction": 1.577,
+      "support": 0.0659,
+      "confidence": 0.4259,
+      "lift": 1.277,
+      "leverage": 0.0143,
+      "conviction": 1.161,
       "antecedent_len": 3
     },
     {
       "antecedents": [
-        "Ölü Saat (02-06)"
+        "Soru Kancası"
       ],
-      "antecedent_str": "Ölü Saat (02-06)",
+      "antecedent_str": "Soru Kancası",
       "consequent": "Düşük Viralite (Alt %33)",
-      "rule_str": "Ölü Saat (02-06)  ⇒  Düşük Viralite (Alt %33)",
-      "support": 0.1212,
-      "confidence": 0.5753,
-      "lift": 1.725,
-      "leverage": 0.051,
-      "conviction": 1.569,
+      "rule_str": "Soru Kancası  ⇒  Düşük Viralite (Alt %33)",
+      "support": 0.0753,
+      "confidence": 0.4215,
+      "lift": 1.264,
+      "leverage": 0.0157,
+      "conviction": 1.152,
       "antecedent_len": 1
-    },
-    {
-      "antecedents": [
-        "Ölü Saat (02-06)",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Ölü Saat (02-06) + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Düşük Viralite (Alt %33)",
-      "rule_str": "Ölü Saat (02-06) + İdeal Kanca Uzunluğu (35-95)  ⇒  Düşük Viralite (Alt %33)",
-      "support": 0.113,
-      "confidence": 0.558,
-      "lift": 1.673,
-      "leverage": 0.0455,
-      "conviction": 1.508,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Aşırı Hashtag (>5)",
-        "Güçlü Duygu Yoğunluğu"
-      ],
-      "antecedent_str": "Aşırı Hashtag (>5) + Güçlü Duygu Yoğunluğu",
-      "consequent": "Düşük Viralite (Alt %33)",
-      "rule_str": "Aşırı Hashtag (>5) + Güçlü Duygu Yoğunluğu  ⇒  Düşük Viralite (Alt %33)",
-      "support": 0.0592,
-      "confidence": 0.5374,
-      "lift": 1.611,
-      "leverage": 0.0225,
-      "conviction": 1.441,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Aşırı Hashtag (>5)",
-        "Güçlü Duygu Yoğunluğu",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Aşırı Hashtag (>5) + Güçlü Duygu Yoğunluğu + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Düşük Viralite (Alt %33)",
-      "rule_str": "Aşırı Hashtag (>5) + Güçlü Duygu Yoğunluğu + İdeal Kanca Uzunluğu (35-95)  ⇒  Düşük Viralite (Alt %33)",
-      "support": 0.0592,
-      "confidence": 0.5374,
-      "lift": 1.611,
-      "leverage": 0.0225,
-      "conviction": 1.441,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Emoji Kullanımı",
-        "Ölü Saat (02-06)"
-      ],
-      "antecedent_str": "Emoji Kullanımı + Ölü Saat (02-06)",
-      "consequent": "Düşük Viralite (Alt %33)",
-      "rule_str": "Emoji Kullanımı + Ölü Saat (02-06)  ⇒  Düşük Viralite (Alt %33)",
-      "support": 0.0525,
-      "confidence": 0.516,
-      "lift": 1.547,
-      "leverage": 0.0186,
-      "conviction": 1.377,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Aşırı Hashtag (>5)",
-        "Merak Tetikleyici"
-      ],
-      "antecedent_str": "Aşırı Hashtag (>5) + Merak Tetikleyici",
-      "consequent": "Düşük Viralite (Alt %33)",
-      "rule_str": "Aşırı Hashtag (>5) + Merak Tetikleyici  ⇒  Düşük Viralite (Alt %33)",
-      "support": 0.0938,
-      "confidence": 0.5158,
-      "lift": 1.547,
-      "leverage": 0.0331,
-      "conviction": 1.377,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Aşırı Hashtag (>5)",
-        "Merak Tetikleyici",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Aşırı Hashtag (>5) + Merak Tetikleyici + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Düşük Viralite (Alt %33)",
-      "rule_str": "Aşırı Hashtag (>5) + Merak Tetikleyici + İdeal Kanca Uzunluğu (35-95)  ⇒  Düşük Viralite (Alt %33)",
-      "support": 0.092,
-      "confidence": 0.5111,
-      "lift": 1.533,
-      "leverage": 0.032,
-      "conviction": 1.363,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Emoji Kullanımı",
-        "Ölü Saat (02-06)",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Emoji Kullanımı + Ölü Saat (02-06) + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Düşük Viralite (Alt %33)",
-      "rule_str": "Emoji Kullanımı + Ölü Saat (02-06) + İdeal Kanca Uzunluğu (35-95)  ⇒  Düşük Viralite (Alt %33)",
-      "support": 0.051,
-      "confidence": 0.5087,
-      "lift": 1.525,
-      "leverage": 0.0176,
-      "conviction": 1.357,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aşırı Hashtag (>5)",
-        "Güçlü Duygu Yoğunluğu",
-        "Merak Tetikleyici"
-      ],
-      "antecedent_str": "Aşırı Hashtag (>5) + Güçlü Duygu Yoğunluğu + Merak Tetikleyici",
-      "consequent": "Düşük Viralite (Alt %33)",
-      "rule_str": "Aşırı Hashtag (>5) + Güçlü Duygu Yoğunluğu + Merak Tetikleyici  ⇒  Düşük Viralite (Alt %33)",
-      "support": 0.0505,
-      "confidence": 0.5063,
-      "lift": 1.518,
-      "leverage": 0.0172,
-      "conviction": 1.35,
-      "antecedent_len": 3
     }
   ],
   "all_rules": [
     {
       "antecedents": [
-        "Aciliyet İfadesi",
-        "Güçlü Duygu Yoğunluğu",
-        "İdeal Hashtag (3-5)"
+        "Soru Kancası",
+        "İdeal Kanca Uzunluğu (35-95)"
       ],
-      "antecedent_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0658,
-      "confidence": 0.8946,
-      "lift": 2.682,
-      "leverage": 0.0412,
-      "conviction": 6.321,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Soru Kancası"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0548,
-      "confidence": 0.8866,
-      "lift": 2.659,
-      "leverage": 0.0342,
-      "conviction": 5.879,
+      "antecedent_str": "Soru Kancası + İdeal Kanca Uzunluğu (35-95)",
+      "consequent": "Düşük Viralite (Alt %33)",
+      "rule_str": "Soru Kancası + İdeal Kanca Uzunluğu (35-95)  ⇒  Düşük Viralite (Alt %33)",
+      "support": 0.0627,
+      "confidence": 0.4554,
+      "lift": 1.366,
+      "leverage": 0.0168,
+      "conviction": 1.224,
       "antecedent_len": 2
     },
     {
       "antecedents": [
-        "Aciliyet İfadesi",
-        "Güçlü Duygu Yoğunluğu",
-        "Soru Kancası"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0548,
-      "confidence": 0.8866,
-      "lift": 2.659,
-      "leverage": 0.0342,
-      "conviction": 5.879,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Soru Kancası",
-        "İzleyiciye Hitap (Sen)"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Soru Kancası + İzleyiciye Hitap (Sen)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Soru Kancası + İzleyiciye Hitap (Sen)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0548,
-      "confidence": 0.8866,
-      "lift": 2.659,
-      "leverage": 0.0342,
-      "conviction": 5.879,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Soru Kancası",
+        "Aşırı Hashtag (>5)",
         "İdeal Kanca Uzunluğu (35-95)"
       ],
-      "antecedent_str": "Aciliyet İfadesi + Soru Kancası + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Soru Kancası + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0548,
-      "confidence": 0.8866,
-      "lift": 2.659,
-      "leverage": 0.0342,
-      "conviction": 5.879,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Merak Tetikleyici",
-        "Soru Kancası"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Merak Tetikleyici + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Merak Tetikleyici + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0548,
-      "confidence": 0.8866,
-      "lift": 2.659,
-      "leverage": 0.0342,
-      "conviction": 5.879,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Sayı/Liste Kancası",
-        "Soru Kancası"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Sayı/Liste Kancası + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Sayı/Liste Kancası + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0548,
-      "confidence": 0.8866,
-      "lift": 2.659,
-      "leverage": 0.0342,
-      "conviction": 5.879,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Sayı/Liste Kancası",
-        "Soru Kancası",
-        "İzleyiciye Hitap (Sen)"
-      ],
-      "antecedent_str": "Sayı/Liste Kancası + Soru Kancası + İzleyiciye Hitap (Sen)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Sayı/Liste Kancası + Soru Kancası + İzleyiciye Hitap (Sen)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0563,
-      "confidence": 0.8721,
-      "lift": 2.615,
+      "antecedent_str": "Aşırı Hashtag (>5) + İdeal Kanca Uzunluğu (35-95)",
+      "consequent": "Düşük Viralite (Alt %33)",
+      "rule_str": "Aşırı Hashtag (>5) + İdeal Kanca Uzunluğu (35-95)  ⇒  Düşük Viralite (Alt %33)",
+      "support": 0.1319,
+      "confidence": 0.4524,
+      "lift": 1.357,
       "leverage": 0.0347,
-      "conviction": 5.211,
-      "antecedent_len": 3
+      "conviction": 1.217,
+      "antecedent_len": 2
     },
     {
       "antecedents": [
-        "Güçlü Duygu Yoğunluğu",
-        "Sayı/Liste Kancası",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0715,
-      "confidence": 0.8667,
-      "lift": 2.599,
-      "leverage": 0.044,
-      "conviction": 4.999,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Güçlü Duygu Yoğunluğu",
-        "Sayı/Liste Kancası",
-        "Soru Kancası"
-      ],
-      "antecedent_str": "Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.062,
-      "confidence": 0.8493,
-      "lift": 2.547,
-      "leverage": 0.0377,
-      "conviction": 4.423,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Sayı/Liste Kancası",
-        "Soru Kancası",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Sayı/Liste Kancası + Soru Kancası + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Sayı/Liste Kancası + Soru Kancası + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0885,
-      "confidence": 0.8449,
-      "lift": 2.533,
-      "leverage": 0.0536,
-      "conviction": 4.296,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "Merak Tetikleyici",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + Merak Tetikleyici + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + Merak Tetikleyici + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0585,
-      "confidence": 0.8357,
-      "lift": 2.506,
-      "leverage": 0.0352,
-      "conviction": 4.057,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "İdeal Hashtag (3-5)",
-        "İzleyiciye Hitap (Sen)"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + İdeal Hashtag (3-5) + İzleyiciye Hitap (Sen)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + İdeal Hashtag (3-5) + İzleyiciye Hitap (Sen)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.058,
-      "confidence": 0.8345,
-      "lift": 2.502,
-      "leverage": 0.0348,
-      "conviction": 4.028,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "Merak Tetikleyici",
+        "Aşırı Hashtag (>5)",
         "Sayı/Liste Kancası"
       ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + Merak Tetikleyici + Sayı/Liste Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + Merak Tetikleyici + Sayı/Liste Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0548,
-      "confidence": 0.8295,
-      "lift": 2.487,
-      "leverage": 0.0327,
-      "conviction": 3.91,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Sayı/Liste Kancası",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Sayı/Liste Kancası + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Sayı/Liste Kancası + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.073,
-      "confidence": 0.8272,
-      "lift": 2.48,
-      "leverage": 0.0436,
-      "conviction": 3.857,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Sayı/Liste Kancası",
-        "İdeal Hashtag (3-5)",
-        "İzleyiciye Hitap (Sen)"
-      ],
-      "antecedent_str": "Sayı/Liste Kancası + İdeal Hashtag (3-5) + İzleyiciye Hitap (Sen)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Sayı/Liste Kancası + İdeal Hashtag (3-5) + İzleyiciye Hitap (Sen)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0585,
-      "confidence": 0.8182,
-      "lift": 2.453,
-      "leverage": 0.0347,
-      "conviction": 3.666,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "Sayı/Liste Kancası"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + Sayı/Liste Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + Sayı/Liste Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0645,
-      "confidence": 0.8165,
-      "lift": 2.448,
-      "leverage": 0.0382,
-      "conviction": 3.631,
+      "antecedent_str": "Aşırı Hashtag (>5) + Sayı/Liste Kancası",
+      "consequent": "Düşük Viralite (Alt %33)",
+      "rule_str": "Aşırı Hashtag (>5) + Sayı/Liste Kancası  ⇒  Düşük Viralite (Alt %33)",
+      "support": 0.0545,
+      "confidence": 0.4304,
+      "lift": 1.291,
+      "leverage": 0.0123,
+      "conviction": 1.17,
       "antecedent_len": 2
     },
     {
       "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "Sayı/Liste Kancası",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + Sayı/Liste Kancası + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + Sayı/Liste Kancası + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0645,
-      "confidence": 0.8165,
-      "lift": 2.448,
-      "leverage": 0.0382,
-      "conviction": 3.631,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Güçlü Duygu Yoğunluğu",
-        "Soru Kancası",
-        "İzleyiciye Hitap (Sen)"
-      ],
-      "antecedent_str": "Güçlü Duygu Yoğunluğu + Soru Kancası + İzleyiciye Hitap (Sen)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Güçlü Duygu Yoğunluğu + Soru Kancası + İzleyiciye Hitap (Sen)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0625,
-      "confidence": 0.8143,
-      "lift": 2.442,
-      "leverage": 0.0369,
-      "conviction": 3.59,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0875,
-      "confidence": 0.8102,
-      "lift": 2.429,
-      "leverage": 0.0515,
-      "conviction": 3.511,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "İdeal Hashtag (3-5)",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + İdeal Hashtag (3-5) + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + İdeal Hashtag (3-5) + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0875,
-      "confidence": 0.8102,
-      "lift": 2.429,
-      "leverage": 0.0515,
-      "conviction": 3.511,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Merak Tetikleyici",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Merak Tetikleyici + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Merak Tetikleyici + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0875,
-      "confidence": 0.8102,
-      "lift": 2.429,
-      "leverage": 0.0515,
-      "conviction": 3.511,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Merak Tetikleyici",
-        "Soru Kancası",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Merak Tetikleyici + Soru Kancası + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Merak Tetikleyici + Soru Kancası + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1,
-      "confidence": 0.8081,
-      "lift": 2.423,
-      "leverage": 0.0587,
-      "conviction": 3.473,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "Soru Kancası"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.061,
-      "confidence": 0.8026,
-      "lift": 2.407,
-      "leverage": 0.0357,
-      "conviction": 3.377,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "Soru Kancası",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + Soru Kancası + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + Soru Kancası + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.061,
-      "confidence": 0.8026,
-      "lift": 2.407,
-      "leverage": 0.0357,
-      "conviction": 3.377,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Merak Tetikleyici",
-        "Sayı/Liste Kancası",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Merak Tetikleyici + Sayı/Liste Kancası + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Merak Tetikleyici + Sayı/Liste Kancası + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1222,
-      "confidence": 0.7951,
-      "lift": 2.384,
-      "leverage": 0.071,
-      "conviction": 3.253,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Güçlü Duygu Yoğunluğu",
-        "Merak Tetikleyici",
-        "Soru Kancası"
-      ],
-      "antecedent_str": "Güçlü Duygu Yoğunluğu + Merak Tetikleyici + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Güçlü Duygu Yoğunluğu + Merak Tetikleyici + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0693,
-      "confidence": 0.7914,
-      "lift": 2.373,
-      "leverage": 0.0401,
-      "conviction": 3.196,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Emoji Kullanımı",
-        "Sayı/Liste Kancası",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Emoji Kullanımı + Sayı/Liste Kancası + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Emoji Kullanımı + Sayı/Liste Kancası + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0783,
-      "confidence": 0.7904,
-      "lift": 2.37,
-      "leverage": 0.0452,
-      "conviction": 3.18,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Sayı/Liste Kancası",
-        "İdeal Hashtag (3-5)",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Sayı/Liste Kancası + İdeal Hashtag (3-5) + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Sayı/Liste Kancası + İdeal Hashtag (3-5) + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1422,
-      "confidence": 0.7679,
-      "lift": 2.302,
-      "leverage": 0.0805,
-      "conviction": 2.871,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Sayı/Liste Kancası",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Sayı/Liste Kancası + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Sayı/Liste Kancası + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1422,
-      "confidence": 0.7668,
-      "lift": 2.299,
-      "leverage": 0.0804,
-      "conviction": 2.859,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Güçlü Duygu Yoğunluğu",
-        "İzleyiciye Hitap (Sen)"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu + İzleyiciye Hitap (Sen)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu + İzleyiciye Hitap (Sen)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0818,
-      "confidence": 0.7587,
-      "lift": 2.275,
-      "leverage": 0.0458,
-      "conviction": 2.762,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Emoji Kullanımı",
-        "Soru Kancası",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Emoji Kullanımı + Soru Kancası + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Emoji Kullanımı + Soru Kancası + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0717,
-      "confidence": 0.7553,
-      "lift": 2.265,
-      "leverage": 0.0401,
-      "conviction": 2.723,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Güçlü Duygu Yoğunluğu",
-        "Soru Kancası"
-      ],
-      "antecedent_str": "Güçlü Duygu Yoğunluğu + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Güçlü Duygu Yoğunluğu + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.072,
-      "confidence": 0.7539,
-      "lift": 2.261,
-      "leverage": 0.0402,
-      "conviction": 2.709,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Güçlü Duygu Yoğunluğu",
-        "Soru Kancası",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Güçlü Duygu Yoğunluğu + Soru Kancası + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Güçlü Duygu Yoğunluğu + Soru Kancası + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.072,
-      "confidence": 0.7539,
-      "lift": 2.261,
-      "leverage": 0.0402,
-      "conviction": 2.709,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "İdeal Hashtag (3-5)",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + İdeal Hashtag (3-5) + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + İdeal Hashtag (3-5) + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0737,
-      "confidence": 0.7506,
-      "lift": 2.251,
-      "leverage": 0.041,
-      "conviction": 2.673,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Soru Kancası",
-        "İdeal Hashtag (3-5)",
-        "İzleyiciye Hitap (Sen)"
-      ],
-      "antecedent_str": "Soru Kancası + İdeal Hashtag (3-5) + İzleyiciye Hitap (Sen)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Soru Kancası + İdeal Hashtag (3-5) + İzleyiciye Hitap (Sen)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0703,
-      "confidence": 0.7493,
-      "lift": 2.247,
-      "leverage": 0.039,
-      "conviction": 2.659,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Güçlü Duygu Yoğunluğu",
-        "Sayı/Liste Kancası",
-        "İzleyiciye Hitap (Sen)"
-      ],
-      "antecedent_str": "Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası + İzleyiciye Hitap (Sen)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası + İzleyiciye Hitap (Sen)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0825,
-      "confidence": 0.7483,
-      "lift": 2.244,
-      "leverage": 0.0457,
-      "conviction": 2.648,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Merak Tetikleyici",
-        "Sayı/Liste Kancası",
-        "Soru Kancası"
-      ],
-      "antecedent_str": "Merak Tetikleyici + Sayı/Liste Kancası + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Merak Tetikleyici + Sayı/Liste Kancası + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1055,
-      "confidence": 0.7391,
-      "lift": 2.216,
-      "leverage": 0.0579,
-      "conviction": 2.554,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Soru Kancası",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Soru Kancası + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Soru Kancası + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1313,
-      "confidence": 0.7271,
-      "lift": 2.18,
-      "leverage": 0.0711,
-      "conviction": 2.443,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Soru Kancası",
-        "İdeal Hashtag (3-5)",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Soru Kancası + İdeal Hashtag (3-5) + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Soru Kancası + İdeal Hashtag (3-5) + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1313,
-      "confidence": 0.7271,
-      "lift": 2.18,
-      "leverage": 0.0711,
-      "conviction": 2.443,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "İdeal Hashtag (3-5)"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + İdeal Hashtag (3-5)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + İdeal Hashtag (3-5)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0737,
-      "confidence": 0.7213,
-      "lift": 2.163,
-      "leverage": 0.0396,
-      "conviction": 2.391,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "Merak Tetikleyici",
-        "İzleyiciye Hitap (Sen)"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + Merak Tetikleyici + İzleyiciye Hitap (Sen)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + Merak Tetikleyici + İzleyiciye Hitap (Sen)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0535,
-      "confidence": 0.7016,
-      "lift": 2.104,
-      "leverage": 0.0281,
-      "conviction": 2.234,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Güçlü Duygu Yoğunluğu",
-        "Sayı/Liste Kancası"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1042,
-      "confidence": 0.6997,
-      "lift": 2.098,
-      "leverage": 0.0546,
-      "conviction": 2.219,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "İzleyiciye Hitap (Sen)"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + İzleyiciye Hitap (Sen)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + İzleyiciye Hitap (Sen)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0558,
-      "confidence": 0.6969,
-      "lift": 2.09,
-      "leverage": 0.0291,
-      "conviction": 2.199,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "İdeal Kanca Uzunluğu (35-95)",
-        "İzleyiciye Hitap (Sen)"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + İdeal Kanca Uzunluğu (35-95) + İzleyiciye Hitap (Sen)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + İdeal Kanca Uzunluğu (35-95) + İzleyiciye Hitap (Sen)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0558,
-      "confidence": 0.6969,
-      "lift": 2.09,
-      "leverage": 0.0291,
-      "conviction": 2.199,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Güçlü Duygu Yoğunluğu"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1072,
-      "confidence": 0.6875,
-      "lift": 2.061,
-      "leverage": 0.0552,
-      "conviction": 2.133,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Güçlü Duygu Yoğunluğu",
-        "Merak Tetikleyici"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu + Merak Tetikleyici",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu + Merak Tetikleyici  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1072,
-      "confidence": 0.6875,
-      "lift": 2.061,
-      "leverage": 0.0552,
-      "conviction": 2.133,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Güçlü Duygu Yoğunluğu",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Güçlü Duygu Yoğunluğu + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1072,
-      "confidence": 0.6875,
-      "lift": 2.061,
-      "leverage": 0.0552,
-      "conviction": 2.133,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Aciliyet İfadesi",
-        "Emoji Kullanımı",
-        "Güçlü Duygu Yoğunluğu"
-      ],
-      "antecedent_str": "Aciliyet İfadesi + Emoji Kullanımı + Güçlü Duygu Yoğunluğu",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Aciliyet İfadesi + Emoji Kullanımı + Güçlü Duygu Yoğunluğu  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0548,
-      "confidence": 0.6865,
-      "lift": 2.059,
-      "leverage": 0.0282,
-      "conviction": 2.126,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "Merak Tetikleyici",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + Merak Tetikleyici + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + Merak Tetikleyici + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0912,
-      "confidence": 0.681,
-      "lift": 2.042,
-      "leverage": 0.0466,
-      "conviction": 2.089,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "Merak Tetikleyici"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + Merak Tetikleyici",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + Merak Tetikleyici  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0912,
-      "confidence": 0.6685,
-      "lift": 2.004,
-      "leverage": 0.0457,
-      "conviction": 2.011,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Güçlü Duygu Yoğunluğu",
-        "Sayı/Liste Kancası"
-      ],
-      "antecedent_str": "Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1168,
-      "confidence": 0.6643,
-      "lift": 1.992,
-      "leverage": 0.0581,
-      "conviction": 1.985,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Güçlü Duygu Yoğunluğu",
-        "Sayı/Liste Kancası",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1168,
-      "confidence": 0.6643,
-      "lift": 1.992,
-      "leverage": 0.0581,
-      "conviction": 1.985,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Güçlü Duygu Yoğunluğu",
-        "Merak Tetikleyici",
-        "Sayı/Liste Kancası"
-      ],
-      "antecedent_str": "Güçlü Duygu Yoğunluğu + Merak Tetikleyici + Sayı/Liste Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Güçlü Duygu Yoğunluğu + Merak Tetikleyici + Sayı/Liste Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.1168,
-      "confidence": 0.6643,
-      "lift": 1.992,
-      "leverage": 0.0581,
-      "conviction": 1.985,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Emoji Kullanımı",
-        "Sayı/Liste Kancası",
-        "Soru Kancası"
-      ],
-      "antecedent_str": "Emoji Kullanımı + Sayı/Liste Kancası + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Emoji Kullanımı + Sayı/Liste Kancası + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0715,
-      "confidence": 0.662,
-      "lift": 1.985,
-      "leverage": 0.0355,
-      "conviction": 1.972,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Emoji Kullanımı",
-        "Güçlü Duygu Yoğunluğu",
-        "Sayı/Liste Kancası"
-      ],
-      "antecedent_str": "Emoji Kullanımı + Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Emoji Kullanımı + Güçlü Duygu Yoğunluğu + Sayı/Liste Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0595,
-      "confidence": 0.6575,
-      "lift": 1.971,
-      "leverage": 0.0293,
-      "conviction": 1.946,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
+        "Aşırı Hashtag (>5)",
         "Emoji Kullanımı",
         "İdeal Kanca Uzunluğu (35-95)"
       ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + Emoji Kullanımı + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + Emoji Kullanımı + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0583,
-      "confidence": 0.649,
-      "lift": 1.946,
-      "leverage": 0.0283,
-      "conviction": 1.899,
+      "antecedent_str": "Aşırı Hashtag (>5) + Emoji Kullanımı + İdeal Kanca Uzunluğu (35-95)",
+      "consequent": "Düşük Viralite (Alt %33)",
+      "rule_str": "Aşırı Hashtag (>5) + Emoji Kullanımı + İdeal Kanca Uzunluğu (35-95)  ⇒  Düşük Viralite (Alt %33)",
+      "support": 0.0659,
+      "confidence": 0.4259,
+      "lift": 1.277,
+      "leverage": 0.0143,
+      "conviction": 1.161,
       "antecedent_len": 3
     },
     {
       "antecedents": [
-        "Sayı/Liste Kancası",
         "Soru Kancası"
       ],
-      "antecedent_str": "Sayı/Liste Kancası + Soru Kancası",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Sayı/Liste Kancası + Soru Kancası  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.134,
-      "confidence": 0.6473,
-      "lift": 1.941,
-      "leverage": 0.065,
-      "conviction": 1.89,
-      "antecedent_len": 2
-    },
-    {
-      "antecedents": [
-        "Sayı/Liste Kancası",
-        "Soru Kancası",
-        "İdeal Kanca Uzunluğu (35-95)"
-      ],
-      "antecedent_str": "Sayı/Liste Kancası + Soru Kancası + İdeal Kanca Uzunluğu (35-95)",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Sayı/Liste Kancası + Soru Kancası + İdeal Kanca Uzunluğu (35-95)  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.134,
-      "confidence": 0.6473,
-      "lift": 1.941,
-      "leverage": 0.065,
-      "conviction": 1.89,
-      "antecedent_len": 3
-    },
-    {
-      "antecedents": [
-        "Akşam Prime-Time (18-22)",
-        "Güçlü Duygu Yoğunluğu"
-      ],
-      "antecedent_str": "Akşam Prime-Time (18-22) + Güçlü Duygu Yoğunluğu",
-      "consequent": "Yüksek Viralite (Üst %33)",
-      "rule_str": "Akşam Prime-Time (18-22) + Güçlü Duygu Yoğunluğu  ⇒  Yüksek Viralite (Üst %33)",
-      "support": 0.0512,
-      "confidence": 0.6447,
-      "lift": 1.933,
-      "leverage": 0.0247,
-      "conviction": 1.876,
-      "antecedent_len": 2
+      "antecedent_str": "Soru Kancası",
+      "consequent": "Düşük Viralite (Alt %33)",
+      "rule_str": "Soru Kancası  ⇒  Düşük Viralite (Alt %33)",
+      "support": 0.0753,
+      "confidence": 0.4215,
+      "lift": 1.264,
+      "leverage": 0.0157,
+      "conviction": 1.152,
+      "antecedent_len": 1
     }
   ]
 }

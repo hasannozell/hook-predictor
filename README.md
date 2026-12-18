@@ -1,87 +1,59 @@
-# ⚡ HookPredictor — Sosyal Medya Kanca & Viralite Tahmin Motoru
+# HookPredictor — Sosyal Medya Kanca & Viralite Tahmin Motoru
 
-İçerik üreticileri ve dijital ajanslar için geliştirilmiş **B2B SaaS Viralite Tahmin ve Kanca Optimizasyon Platformu**.
-Kullanıcı videoyu paylaşmadan önce başlığını, ilk cümlesini (**hook**), hashtag'lerini ve paylaşım saatini girer; sistem **NLP + Makine Öğrenmesi + SHAP** boru hattıyla:
-
-- **0–100 Viralite Skoru** ve **Tahmini Etkileşim Oranı (%)** hesaplar,
-- **SHAP (SHapley Additive exPlanations)** ile hangi özelliğin skoru kaç puan artırdığını/azalttığını şeffaf biçimde gösterir,
-- Eğitilmiş ML modeli üzerinde **What-If simülasyonları** çalıştırarak *"İlk cümleye soru eklersen etkileşim %15 artabilir"*, *"5'ten fazla hashtag performansı düşürüyor"* veya *"Paylaşımı 20:00'ye al"* gibi **somut ve ölçülebilir öneriler** sunar.
+Üniversite **Veri Madenciliği** dönem projesi kapsamında geliştirilmiş, **3.005 gerçek YouTube Shorts videosu** ile eğitilmiş, açıklanabilir yapay zeka (SHAP) ve çok dilli Transformer NLP destekli akademik araştırma ve B2B SaaS platformu.
 
 ---
 
-## 👥 4 Kişilik Ekip Görev Dağılımı & Klasör Mimarisi
+## Temel Yetenekler
 
-| Rol | Sorumlu Modül | Görev Özeti |
-|---|---|---|
-| **1. Veri Mühendisi (Scraping & DB)** | `src/scraper/`, `src/database.py` | Resmi API kullanmadan SeleniumBase ile herkese açık YouTube Shorts verilerini toplar, SQLite (`data/hookpredictor.db`) veri tabanına yazar. |
-| **2. NLP & Ön İşleme Mühendisi** | `src/nlp/` | Metin temizliği, hashtag/emoji ayrıştırma, Türkçe+İngilizce duygu analizi ve 36 yorumlanabilir kanca özelliği çıkarır. |
-| **3. ML Mühendisi** | `src/ml/` | Random Forest, XGBoost, HistGradientBoosting (ve kuruluysa LightGBM) modellerini 5-katlı CV ile kıyaslar, `shap.TreeExplainer` ve What-If öneri motorunu üretir. |
-| **4. Dashboard & Arayüz Mühendisi** | `src/api/`, `src/dashboard/` | FastAPI REST API + Freemium SaaS kotalı (günde 3 ücretsiz analiz / sınırsız Pro) Streamlit canlı demo panelini sunar. |
-
-```text
-viralite_tahmin/
-├── run_pipeline.py                  # Tek komutla veri -> NLP -> ML -> SHAP eğitim boru hattı
-├── requirements.txt
-├── data/hookpredictor.db            # SQLite veri tabanı (videos, analysis_history, user_quotas)
-├── models/
-│   ├── best_model.joblib            # En iyi eğitilmiş ML modeli
-│   ├── model_report.json            # Model karşılaştırma & global SHAP raporu
-│   └── shap_summary.png             # Global SHAP görselleştirmesi
-├── src/
-│   ├── config.py                    # Merkezi ayarlar ve Freemium limitleri
-│   ├── database.py                  # SQLite şeması, CRUD ve Freemium kota yönetimi
-│   ├── scraper/
-│   │   ├── youtube_shorts_scraper.py  # SeleniumBase YouTube Shorts kazıyıcı
-│   │   └── dataset_builder.py       # 4.000 videoluk gerçekçi bootstrap veri seti üretici
-│   ├── nlp/
-│   │   ├── text_cleaner.py          # Metin temizliği, Türkçe küçük harf, hashtag/emoji analizi
-│   │   ├── sentiment.py             # Duygu yönü (polarity) ve yoğunluğu (intensity)
-│   │   └── feature_extractor.py     # Kanca (hook), tetikleyici kelime, saat & kategori özellikleri
-│   ├── ml/
-│   │   ├── trainer.py               # Çoklu model eğitimi, CV kıyaslaması ve global SHAP
-│   │   ├── explainer.py             # Yerel SHAP açıklaması ve What-If somut öneri motoru
-│   │   └── predictor.py             # Canlı tahmin, 24 saat simülasyonu ve A/B test motoru
-│   ├── api/main.py                  # FastAPI REST API (/api/v1/predict, /compare, /stats, /quota)
-│   └── dashboard/app.py             # Streamlit interaktif B2B SaaS paneli
-└── tests/test_pipeline.py           # Pytest uçtan uca doğrulama testleri
-```
+- **Ölçeklenebilir Gerçek YouTube Shorts Kazıyıcı (`src/scraper/`):** Resmi API kullanmadan 8 kategoride 144 sorgu (`--massive`), 4 paralel iş parçacığı (`--workers 4`), hedef durdurma (`--target 3000`), kaldığı yerden devam (checkpoint/resume), SeleniumBase (`--mode selenium/hybrid`) ve CSV içe aktarma destekler.
+- **İleri NLP & Çok Dilli Transformer (`src/nlp/`):** 36 yorumlanabilir kanca özniteliği, TF-IDF (1–2 gram), ve yerel `paraphrase-multilingual-MiniLM-L12-v2` (384-d) ile sözlük vs. nöral duygu kıyaslaması.
+- **Kapsamlı Veri Madenciliği Boru Hattı (`src/ml/`, `src/mining/`):**
+  - **EDA & Veri Kalitesi:** Betimleyici istatistikler, `1.5×IQR` & `|Z|>3` aykırı değer analizi, Pearson/Spearman korelasyonları, VIF ve otomatik **Veri Sızıntısı Denetimi**.
+  - **Regresyon (5-Katlı CV Seçimi):** 5 model ailesi + `RandomizedSearchCV` + **4-dallı Çok-Modlu Nöral Stacking (Transformer + TF-IDF + Ağaç)** + Residual Analysis & Learning Curve.
+  - **Sınıflandırma (6 Model Ailesi):** `Transformer-384 + Tabular (Hibrit)`, `LogisticRegression`, `RandomForestClassifier`, `XGBClassifier`, `KNeighbors` ve `Transformer-384 (LogReg)` — Confusion Matrix ve ROC-AUC.
+  - **Denetimsiz Öğrenme:** K-Means Kümeleme (`Elbow` / `Silhouette` / `2B PCA`) ve saf Python/NumPy **Apriori Birliktelik Kuralları**.
+  - **Gerçek vs. Sentetik (Sim-to-Real):** KS & Mann-Whitney U testleri ve 4 deneysel transfer rejimi.
+  - **SHAP & Canlı Kıyaslama:** Global Feature Importance, SHAP Beeswarm Summary Plot, yerel SHAP, What-If önerileri ve **3.005 Gerçek Video içinde Yüzdelik Dilim (Percentile)**.
+- **Sade 5 Sayfalık Akademik Arayüz & API (`src/dashboard/`, `src/api/`, `src/reporting/`):**
+  - `1. Kanca Analizi`, `2. Veri Seti ve İstatistikler`, `3. Model Performansı`, `4. SHAP ve Örüntüler`, `5. Raporlar ve Veri Yönetimi` (tek tıkla A4 yazdırılabilir HTML/PDF rapor + Freemium günlük kota).
 
 ---
 
-## 🚀 Hızlı Kurulum ve Çalıştırma
+## Gerçek Veri Deney Özeti (3.005 Doğrulanmış YouTube Shorts)
 
-### 1. Veri Boru Hattını ve ML Eğitimini Çalıştırın
-```bash
-python run_pipeline.py
-```
-Bu komut `data/hookpredictor.db` veri tabanını 4.000 kısa video ile doldurur, NLP özniteliklerini çıkarır, Random Forest / XGBoost / HistGradientBoosting modellerini kıyaslar, en iyi modeli ve global SHAP grafiğini `models/` klasörüne kaydeder.
+| Analiz | Bulgu |
+|---|---|
+| **Veri Kaynağı** | **3.005 doğrulanmış gerçek YouTube Shorts** (8 kategori) + 4.000 sentetik referans |
+| **En İyi Regresyon (CV $R^2$)** | **`Multi-Modal Neural Stacking (Transformer + TF-IDF)`**: **CV $R^2 = 0.1817$**, **Test $R^2 = 0.1770$**, **MAE $= 9.084$** (+%34.2 CV artışı) |
+| **Stacking Dal Ağırlıkları** | %32.8 Seyrek TF-IDF (1–2g), %30.4 HistGBM, %21.5 Transformer-384, %15.3 ExtraTrees |
+| **En İyi Sınıflandırıcı (3 Sınıf)** | **`Transformer-384 + Tabular (Hibrit)`**: **CV Macro-F1 $= 0.4989$**, **OvR ROC-AUC $= 0.6692$** |
+| **En İyi İkili ROC-AUC (Üst %25)** | **`Transformer-384 (LogReg)`**: **ROC-AUC $= 0.6951$** (`RandomForest`: `0.6907`) |
+| **Sözlük vs. Transformer Duygu** | Sözlük kapsam `%11.5` ($r=0.056$) vs. **MiniLM-L12-v2 kapsam `%89.9` ($r=0.121, p=2.87 \times 10^{-11}$)** |
+| **Sim-to-Real Domain Shift** | `Seed → Scraped` MAE $= 20.54$ ($R^2 = -2.80$) vs. `Multi-Modal Real` **MAE $= 9.08$ ($R^2 = 0.177$)** |
+| **K-Means & Apriori** | K-Means **`k = 5` (Silhouette $= 0.2227$)**; Apriori `Aşırı Hashtag (>5) ⇒ Düşük Viralite` (`Lift = 1.272`) |
 
-### 2. Gerçek YouTube Shorts Verisi Kazımak İçin (SeleniumBase)
-```bash
-python -m src.scraper.youtube_shorts_scraper --max-per-query 40 --delay 2.0
-python run_pipeline.py --retrain-only
-```
-> Kazıyıcı herkese açık arama sonuçlarını nazik bekleme aralıklarıyla toplar ve doğrulama/CAPTCHA ekranı tespit ederse kazımayı güvenli biçimde durdurup mevcut kayıtları kaydeder.
+---
 
-### 3. Streamlit SaaS Panelini Başlatın
-```bash
+## Hızlı Çalıştırma
+
+```powershell
+# 1. Streamlit akademik arayüzünü aç (http://localhost:8501):
 streamlit run src/dashboard/app.py
-```
 
-### 4. FastAPI REST API Sunucusunu Başlatın (Opsiyonel)
-```bash
+# 2. FastAPI REST API sunucusunu aç (Swagger -> http://127.0.0.1:8000/docs):
 uvicorn src.api.main:app --reload --port 8000
-```
-Swagger dokümantasyonu: `http://127.0.0.1:8000/docs`
 
-### 5. Otomatik Testleri Çalıştırın
-```bash
+# 3. 144 sorguluk büyük havuzla gerçek YouTube Shorts kazı (kaldığı yerden devam eder):
+python -m src.scraper.youtube_shorts_scraper --mode http --massive --target 3000 --workers 4 --max-per-query 28 --delay 0.7
+
+# 4. Yalnızca gerçek kazınmış verilerle tüm boru hattını yeniden çalıştır:
+python run_pipeline.py --source scraped --retrain-only
+
+# 5. Otomatik test paketini çalıştır:
 pytest -v
 ```
 
----
-
-## 💼 Ticarileşme (Freemium B2B SaaS)
-
-- **Free Plan:** Günde **3 ücretsiz** kanca analizi (SQLite `user_quotas` tablosuyla takip edilir; FastAPI'de 4. istekte `HTTP 429` döner).
-- **Pro Plan (Ajans / İçerik Üreticisi):** Aylık abonelik ile sınırsız canlı analiz, A/B kanca testi, 24 saatlik paylaşım optimizasyonu ve analiz geçmişi.
+## Akademik Dokümanlar
+- **Dönem Projesi Teknik Raporu:** [docs/PROJE_RAPORU.md](file:///c:/Users/HP/Desktop/viralite_tahmin/docs/PROJE_RAPORU.md)
+- **4 Kişilik Sunum Planı ve Jüri Soru-Cevap:** [docs/SUNUM_PLANI.md](file:///c:/Users/HP/Desktop/viralite_tahmin/docs/SUNUM_PLANI.md)

@@ -9,7 +9,7 @@ Swagger Dokümantasyonu:
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
-from typing import Any, Dict, List, Literal
+from typing import Any, Dict, List, Literal, Optional
 
 import pandas as pd
 from fastapi import FastAPI, HTTPException
@@ -59,6 +59,9 @@ class DraftInput(BaseModel):
     publish_hour: int = Field(default=19, ge=0, le=23, description="Paylaşım saati (0-23)")
     platform: str = Field(default=PLATFORMS[0], description="YouTube Shorts veya TikTok")
     category: str = Field(default=CATEGORIES[0], description="İçerik kategorisi")
+    subscriber_count: Optional[int] = Field(default=None, ge=0, description="Opsiyonel: Kanal takipçi / abone sayısı")
+    prev_avg_views: Optional[float] = Field(default=None, ge=0, description="Opsiyonel: Önceki videoların ortalama izlenme sayısı")
+    prev_avg_likes: Optional[float] = Field(default=None, ge=0, description="Opsiyonel: Önceki videoların ortalama beğeni sayısı")
     user_id: str = Field(default="demo_user", description="Freemium kota takibi için kullanıcı kimliği")
 
 
@@ -112,6 +115,9 @@ def predict_hook(payload: DraftInput) -> Dict[str, Any]:
         publish_hour=payload.publish_hour,
         platform=payload.platform,
         category=payload.category,
+        subscriber_count=payload.subscriber_count,
+        prev_avg_views=payload.prev_avg_views,
+        prev_avg_likes=payload.prev_avg_likes,
     )
 
     updated_quota = consume_quota(payload.user_id)

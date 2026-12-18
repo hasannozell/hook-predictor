@@ -5,7 +5,10 @@
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import json
+import secrets
 import sqlite3
 from contextlib import contextmanager
 from datetime import date, datetime, timezone
@@ -53,6 +56,12 @@ def init_db(db_path: Path = DB_PATH) -> None:
                 source TEXT NOT NULL DEFAULT 'scraped',
                 metrics_verified INTEGER NOT NULL DEFAULT 1,
                 data_origin_note TEXT DEFAULT '',
+                channel_id TEXT DEFAULT '',
+                channel_name TEXT DEFAULT '',
+                subscriber_count INTEGER NOT NULL DEFAULT 0,
+                channel_avg_views REAL NOT NULL DEFAULT 0.0,
+                channel_avg_engagement REAL NOT NULL DEFAULT 0.0,
+                creator_enriched INTEGER NOT NULL DEFAULT 0,
                 scraped_at TEXT NOT NULL
             );
 
@@ -81,6 +90,18 @@ def init_db(db_path: Path = DB_PATH) -> None:
                 usage_date TEXT NOT NULL,
                 daily_count INTEGER NOT NULL DEFAULT 0
             );
+
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                email TEXT UNIQUE NOT NULL,
+                full_name TEXT NOT NULL,
+                password_hash TEXT NOT NULL,
+                channel_handle TEXT DEFAULT '',
+                default_subscribers INTEGER NOT NULL DEFAULT 0,
+                default_prev_views INTEGER NOT NULL DEFAULT 0,
+                default_prev_likes INTEGER NOT NULL DEFAULT 0,
+                created_at TEXT NOT NULL
+            );
             """
         )
         # Mevcut SQLite veri tabanları için geriye dönük uyumlu şema göçü
@@ -91,6 +112,19 @@ def init_db(db_path: Path = DB_PATH) -> None:
             conn.execute("ALTER TABLE videos ADD COLUMN metrics_verified INTEGER NOT NULL DEFAULT 1")
         if "data_origin_note" not in existing_cols:
             conn.execute("ALTER TABLE videos ADD COLUMN data_origin_note TEXT DEFAULT ''")
+        if "channel_id" not in existing_cols:
+            conn.execute("ALTER TABLE videos ADD COLUMN channel_id TEXT DEFAULT ''")
+        if "channel_name" not in existing_cols:
+            conn.execute("ALTER TABLE videos ADD COLUMN channel_name TEXT DEFAULT ''")
+        if "subscriber_count" not in existing_cols:
+            conn.execute("ALTER TABLE videos ADD COLUMN subscriber_count INTEGER NOT NULL DEFAULT 0")
+        if "channel_avg_views" not in existing_cols:
+            conn.execute("ALTER TABLE videos ADD COLUMN channel_avg_views REAL NOT NULL DEFAULT 0.0")
+        if "channel_avg_engagement" not in existing_cols:
+            conn.execute("ALTER TABLE videos ADD COLUMN channel_avg_engagement REAL NOT NULL DEFAULT 0.0")
+        if "creator_enriched" not in existing_cols:
+            conn.execute("ALTER TABLE videos ADD COLUMN creator_enriched INTEGER NOT NULL DEFAULT 0")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_videos_channel ON videos(channel_id)")
 
 
 def upsert_videos(records: Iterable[Dict[str, Any]], db_path: Path = DB_PATH) -> int:
@@ -124,6 +158,18 @@ def upsert_videos(records: Iterable[Dict[str, Any]], db_path: Path = DB_PATH) ->
             )
         )
 
+        channel_id = str(rec.get("channel_id", "") or "").strip()
+        channel_name = str(rec.get("channel_name", "") or "").strip()
+        subscriber_count = max(int(rec.get("subscriber_count", 0) or 0), 0)
+        channel_avg_views = max(float(rec.get("channel_avg_views", 0.0) or 0.0), 0.0)
+        channel_avg_engagement = max(float(rec.get("channel_avg_engagement", 0.0) or 0.0), 0.0)
+        creator_enriched = int(
+            rec.get(
+                "creator_enriched",
+                1 if (channel_id and (subscriber_count > 0 or channel_avg_views > 0)) else 0,
+            )
+        )
+
         rows.append(
             (
                 str(rec["video_id"]),
@@ -141,6 +187,12 @@ def upsert_videos(records: Iterable[Dict[str, Any]], db_path: Path = DB_PATH) ->
                 source_val,
                 metrics_verified,
                 origin_note,
+                channel_id,
+                channel_name,
+                subscriber_count,
+                channel_avg_views,
+                channel_avg_engagement,
+                creator_enriched,
                 str(rec.get("scraped_at", now_iso)),
             )
         )
@@ -154,9 +206,11 @@ def upsert_videos(records: Iterable[Dict[str, Any]], db_path: Path = DB_PATH) ->
             INSERT INTO videos (
                 video_id, platform, category, title, hook_text, hashtags,
                 publish_hour, views, likes, comments, engagement_rate,
-                virality_score, source, metrics_verified, data_origin_note, scraped_at
+                virality_score, source, metrics_verified, data_origin_note,
+                channel_id, channel_name, subscriber_count, channel_avg_views,
+                channel_avg_engagement, creator_enriched, scraped_at
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(video_id) DO UPDATE SET
                 views = excluded.views,
                 likes = excluded.likes,
@@ -165,11 +219,88 @@ def upsert_videos(records: Iterable[Dict[str, Any]], db_path: Path = DB_PATH) ->
                 virality_score = excluded.virality_score,
                 metrics_verified = excluded.metrics_verified,
                 data_origin_note = excluded.data_origin_note,
+                channel_id = CASE WHEN excluded.channel_id != '' THEN excluded.channel_id ELSE videos.channel_id END,
+                channel_name = CASE WHEN excluded.channel_name != '' THEN excluded.channel_name ELSE videos.channel_name END,
+                subscriber_count = CASE WHEN excluded.subscriber_count > 0 THEN excluded.subscriber_count ELSE videos.subscriber_count END,
+                channel_avg_views = CASE WHEN excluded.channel_avg_views > 0 THEN excluded.channel_avg_views ELSE videos.channel_avg_views END,
+                channel_avg_engagement = CASE WHEN excluded.channel_avg_engagement > 0 THEN excluded.channel_avg_engagement ELSE videos.channel_avg_engagement END,
+                creator_enriched = MAX(videos.creator_enriched, excluded.creator_enriched),
                 scraped_at = excluded.scraped_at
             """,
             rows,
         )
     return len(rows)
+
+
+def update_video_creator_metadata(
+    updates: Iterable[Dict[str, Any]],
+    db_path: Path = DB_PATH,
+) -> int:
+    """Mevcut video kayıtlarının kanal ID, abone sayısı ve geçmiş ortalamalarını günceller."""
+    init_db(db_path)
+    params = []
+    for item in updates:
+        vid = str(item.get("video_id", "")).strip()
+        if not vid:
+            continue
+        params.append(
+            (
+                str(item.get("channel_id", "") or "").strip(),
+                str(item.get("channel_name", "") or "").strip(),
+                max(int(item.get("subscriber_count", 0) or 0), 0),
+                max(float(item.get("channel_avg_views", 0.0) or 0.0), 0.0),
+                max(float(item.get("channel_avg_engagement", 0.0) or 0.0), 0.0),
+                int(item.get("creator_enriched", 1)),
+                vid,
+            )
+        )
+    if not params:
+        return 0
+
+    with get_connection(db_path) as conn:
+        conn.executemany(
+            """
+            UPDATE videos
+            SET
+                channel_id = CASE WHEN ? != '' THEN ? ELSE channel_id END,
+                channel_name = CASE WHEN ? != '' THEN ? ELSE channel_name END,
+                subscriber_count = CASE WHEN ? > 0 THEN ? ELSE subscriber_count END,
+                channel_avg_views = CASE WHEN ? > 0 THEN ? ELSE channel_avg_views END,
+                channel_avg_engagement = CASE WHEN ? > 0 THEN ? ELSE channel_avg_engagement END,
+                creator_enriched = MAX(creator_enriched, ?)
+            WHERE video_id = ?
+            """,
+            [
+                (cid, cid, cname, cname, subs, subs, cav, cav, cae, cae, enr, vid)
+                for cid, cname, subs, cav, cae, enr, vid in params
+            ],
+        )
+    return len(params)
+
+
+def get_creator_enrichment_stats(db_path: Path = DB_PATH) -> Dict[str, Any]:
+    """Gerçek (scraped) videolardaki kanal/abone zenginleştirme durumunu döndürür."""
+    init_db(db_path)
+    with get_connection(db_path) as conn:
+        row = conn.execute(
+            """
+            SELECT
+                COUNT(*) AS verified_scraped,
+                SUM(CASE WHEN creator_enriched = 1 THEN 1 ELSE 0 END) AS enriched_count,
+                SUM(CASE WHEN subscriber_count > 0 THEN 1 ELSE 0 END) AS with_subscribers,
+                SUM(CASE WHEN channel_avg_views > 0 THEN 1 ELSE 0 END) AS with_channel_avg_views,
+                COUNT(DISTINCT CASE WHEN channel_id != '' THEN channel_id END) AS unique_channels
+            FROM videos
+            WHERE source = 'scraped' AND metrics_verified = 1
+            """
+        ).fetchone()
+    return {
+        "verified_scraped": int(row["verified_scraped"] or 0),
+        "enriched_count": int(row["enriched_count"] or 0),
+        "with_subscribers": int(row["with_subscribers"] or 0),
+        "with_channel_avg_views": int(row["with_channel_avg_views"] or 0),
+        "unique_channels": int(row["unique_channels"] or 0),
+    }
 
 
 def load_videos_df(
@@ -243,6 +374,7 @@ def get_video_stats(db_path: Path = DB_PATH) -> Dict[str, Any]:
     scraped_verified = int(summary["scraped_verified_count"] or 0)
     seed_count = int(summary["seed_count"] or 0)
 
+    creator_stats = get_creator_enrichment_stats(db_path)
     return {
         "total_videos": int(summary["total_videos"] or 0),
         "avg_views": round(float(summary["avg_views"] or 0), 1),
@@ -251,6 +383,7 @@ def get_video_stats(db_path: Path = DB_PATH) -> Dict[str, Any]:
         "scraped_count": scraped_count,
         "scraped_verified_count": scraped_verified,
         "seed_count": seed_count,
+        "creator_enrichment": creator_stats,
         "is_synthetic_only": scraped_verified == 0 and seed_count > 0,
         "by_platform": [dict(r) for r in platforms],
         "by_category": [dict(r) for r in categories],
@@ -367,14 +500,24 @@ def log_analysis(
         )
 
 
-def get_recent_analyses(limit: int = 20, db_path: Path = DB_PATH) -> List[Dict[str, Any]]:
-    """Son yapılan analizleri döndürür."""
+def get_recent_analyses(
+    limit: int = 20,
+    user_id: Optional[str] = None,
+    db_path: Path = DB_PATH,
+) -> List[Dict[str, Any]]:
+    """Son yapılan analizleri döndürür (user_id verilirse yalnızca o kullanıcıya ait kayıtları getirir)."""
     init_db(db_path)
     with get_connection(db_path) as conn:
-        rows = conn.execute(
-            "SELECT * FROM analysis_history ORDER BY id DESC LIMIT ?",
-            (limit,),
-        ).fetchall()
+        if user_id:
+            rows = conn.execute(
+                "SELECT * FROM analysis_history WHERE user_id = ? ORDER BY id DESC LIMIT ?",
+                (user_id, limit),
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT * FROM analysis_history ORDER BY id DESC LIMIT ?",
+                (limit,),
+            ).fetchall()
     result = []
     for r in rows:
         item = dict(r)
@@ -384,3 +527,170 @@ def get_recent_analyses(limit: int = 20, db_path: Path = DB_PATH) -> List[Dict[s
             item["recommendations"] = []
         result.append(item)
     return result
+
+
+# =====================================================================
+# KULLANICI KİMLİK DOĞRULAMA (PBKDF2-HMAC-SHA256) VE HESAP PROFİLİ
+# =====================================================================
+
+def _hash_password(password: str, salt_hex: Optional[str] = None) -> str:
+    salt = bytes.fromhex(salt_hex) if salt_hex else secrets.token_bytes(16)
+    dk = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, 120_000)
+    return f"pbkdf2_sha256${salt.hex()}${dk.hex()}"
+
+
+def _verify_password(password: str, stored_hash: str) -> bool:
+    try:
+        scheme, salt_hex, hash_hex = stored_hash.split("$", 2)
+        if scheme != "pbkdf2_sha256":
+            return False
+        candidate = _hash_password(password, salt_hex=salt_hex).split("$", 2)[2]
+        return hmac.compare_digest(candidate, hash_hex)
+    except ValueError:
+        return False
+
+
+def _sanitize_user_row(row: sqlite3.Row) -> Dict[str, Any]:
+    d = dict(row)
+    d.pop("password_hash", None)
+    return d
+
+
+def register_user(
+    email: str,
+    full_name: str,
+    password: str,
+    channel_handle: str = "",
+    default_subscribers: int = 0,
+    default_prev_views: int = 0,
+    default_prev_likes: int = 0,
+    db_path: Path = DB_PATH,
+) -> Dict[str, Any]:
+    """Yeni kullanıcı kaydı oluşturur (e-posta tekil, şifre tuzlanmış PBKDF2-SHA256 ile saklanır)."""
+    init_db(db_path)
+    norm_email = (email or "").strip().lower()
+    clean_name = (full_name or "").strip()
+    if "@" not in norm_email or "." not in norm_email.split("@")[-1]:
+        raise ValueError("Geçerli bir e-posta adresi girin.")
+    if len(clean_name) < 2:
+        raise ValueError("Ad Soyad en az 2 karakter olmalıdır.")
+    if len(password or "") < 6:
+        raise ValueError("Şifre en az 6 karakter olmalıdır.")
+
+    pw_hash = _hash_password(password)
+    now_iso = datetime.now(timezone.utc).isoformat()
+    try:
+        with get_connection(db_path) as conn:
+            conn.execute(
+                """
+                INSERT INTO users (
+                    email, full_name, password_hash, channel_handle,
+                    default_subscribers, default_prev_views, default_prev_likes, created_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    norm_email,
+                    clean_name,
+                    pw_hash,
+                    (channel_handle or "").strip(),
+                    max(int(default_subscribers or 0), 0),
+                    max(int(default_prev_views or 0), 0),
+                    max(int(default_prev_likes or 0), 0),
+                    now_iso,
+                ),
+            )
+            row = conn.execute("SELECT * FROM users WHERE email = ?", (norm_email,)).fetchone()
+    except sqlite3.IntegrityError as exc:
+        raise ValueError("Bu e-posta adresi zaten kayıtlı. Lütfen giriş yapın.") from exc
+
+    get_quota_status(norm_email, db_path=db_path)
+    return _sanitize_user_row(row)
+
+
+def authenticate_user(email: str, password: str, db_path: Path = DB_PATH) -> Optional[Dict[str, Any]]:
+    """E-posta ve şifreyi doğrular; geçerliyse kullanıcı sözlüğünü, değilse None döndürür."""
+    init_db(db_path)
+    norm_email = (email or "").strip().lower()
+    if not norm_email or not password:
+        return None
+    with get_connection(db_path) as conn:
+        row = conn.execute("SELECT * FROM users WHERE email = ?", (norm_email,)).fetchone()
+    if row is None:
+        return None
+    if not _verify_password(password, str(row["password_hash"])):
+        return None
+    return _sanitize_user_row(row)
+
+
+def get_user_by_email(email: str, db_path: Path = DB_PATH) -> Optional[Dict[str, Any]]:
+    """E-postaya göre kullanıcı profilini döndürür."""
+    init_db(db_path)
+    norm_email = (email or "").strip().lower()
+    if not norm_email:
+        return None
+    with get_connection(db_path) as conn:
+        row = conn.execute("SELECT * FROM users WHERE email = ?", (norm_email,)).fetchone()
+    return _sanitize_user_row(row) if row is not None else None
+
+
+def update_user_creator_profile(
+    email: str,
+    default_subscribers: int,
+    default_prev_views: int,
+    default_prev_likes: int,
+    channel_handle: Optional[str] = None,
+    db_path: Path = DB_PATH,
+) -> Optional[Dict[str, Any]]:
+    """Kullanıcının kayıtlı kanal profilini (takipçi, önceki ortalama izlenme/beğeni) günceller."""
+    init_db(db_path)
+    norm_email = (email or "").strip().lower()
+    with get_connection(db_path) as conn:
+        if channel_handle is not None:
+            conn.execute(
+                """
+                UPDATE users
+                SET channel_handle = ?, default_subscribers = ?, default_prev_views = ?, default_prev_likes = ?
+                WHERE email = ?
+                """,
+                (
+                    channel_handle.strip(),
+                    max(int(default_subscribers or 0), 0),
+                    max(int(default_prev_views or 0), 0),
+                    max(int(default_prev_likes or 0), 0),
+                    norm_email,
+                ),
+            )
+        else:
+            conn.execute(
+                """
+                UPDATE users
+                SET default_subscribers = ?, default_prev_views = ?, default_prev_likes = ?
+                WHERE email = ?
+                """,
+                (
+                    max(int(default_subscribers or 0), 0),
+                    max(int(default_prev_views or 0), 0),
+                    max(int(default_prev_likes or 0), 0),
+                    norm_email,
+                ),
+            )
+        row = conn.execute("SELECT * FROM users WHERE email = ?", (norm_email,)).fetchone()
+    return _sanitize_user_row(row) if row is not None else None
+
+
+def ensure_demo_user(db_path: Path = DB_PATH) -> Dict[str, Any]:
+    """Hızlı sunum ve test için varsayılan demo hesabını (demo@hookpredictor.com / demo1234) hazırlar."""
+    existing = get_user_by_email("demo@hookpredictor.com", db_path=db_path)
+    if existing is not None:
+        return existing
+    return register_user(
+        email="demo@hookpredictor.com",
+        full_name="Demo İçerik Üreticisi",
+        password="demo1234",
+        channel_handle="@hookpredictor_demo",
+        default_subscribers=18_500,
+        default_prev_views=9_200,
+        default_prev_likes=540,
+        db_path=db_path,
+    )

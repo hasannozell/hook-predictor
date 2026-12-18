@@ -172,7 +172,7 @@ def generate_association_rules(
 def run_association_mining(
     source: Optional[str] = None,
     min_support: float = 0.05,
-    min_confidence: float = 0.50,
+    min_confidence: float = 0.42,
     min_lift: float = 1.15,
     db_path: Path = DB_PATH,
     output_path: Path = ASSOCIATION_RULES_PATH,

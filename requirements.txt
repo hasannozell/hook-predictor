@@ -1,26 +1,19 @@
-# HookPredictor Bağımlılıkları
+# HookPredictor — Bulut (Streamlit Community Cloud) Bağımlılıkları
+# Hafif ve hızlı kurulum için yalnızca canlı web uygulaması + ML/SHAP paketlerini içerir.
+# Yerel kazıma (SeleniumBase), FastAPI, Transformer eğitimi ve testler için: requirements-local.txt
+
 pandas>=2.2.0
-numpy>=1.26.0
+numpy>=2.1.0
 scipy>=1.13.0
-scikit-learn>=1.5.0
+scikit-learn>=1.8.0
 xgboost>=2.1.0
-# Opsiyonel: lightgbm>=4.5.0 (kuruluysa eğitim kıyaslamasına otomatik dahil olur)
 shap>=0.46.0
 joblib>=1.4.0
 
-# Scraping (Veri Mühendisi Modülü)
-seleniumbase>=4.30.0
-beautifulsoup4>=4.12.0
-
-# API & Dashboard (Arayüz Modülü)
-fastapi>=0.115.0
-uvicorn>=0.30.0
-pydantic>=2.8.0
-streamlit>=1.38.0
+streamlit>=1.45.0
 altair>=5.4.0
 matplotlib>=3.9.0
 seaborn>=0.13.0
-
-# Test
-pytest>=8.0.0
-httpx>=0.27.0
+jinja2>=3.1.0
+requests>=2.31.0
+beautifulsoup4>=4.12.0

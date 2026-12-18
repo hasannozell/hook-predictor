@@ -1,7 +1,7 @@
 {
-  "trained_at": "2026-12-17T19:32:57.227491+00:00",
-  "n_samples": 4000,
-  "source_filter": "all",
+  "trained_at": "2026-12-18T15:02:21.913563+00:00",
+  "n_samples": 3746,
+  "source_filter": "scraped",
   "features_used": [
     "has_question_hook",
     "trigger_word_count",
@@ -15,94 +15,122 @@
     "is_prime_time",
     "is_dead_hours"
   ],
-  "best_k": 3,
-  "best_silhouette": 0.2036,
-  "best_davies_bouldin": 1.7454,
+  "best_k": 5,
+  "best_silhouette": 0.2349,
+  "best_davies_bouldin": 1.3589,
   "pca_explained_variance_pct": [
-    20.57,
-    16.73
+    18.07,
+    14.38
   ],
-  "pca_total_explained_pct": 37.3,
+  "pca_total_explained_pct": 32.45,
   "k_evaluation": [
     {
       "k": 2,
-      "inertia": 36892.58,
-      "silhouette": 0.1953,
-      "davies_bouldin": 1.826
+      "inertia": 36940.11,
+      "silhouette": 0.2996,
+      "davies_bouldin": 2.0486
     },
     {
       "k": 3,
-      "inertia": 32185.75,
-      "silhouette": 0.2036,
-      "davies_bouldin": 1.7454
+      "inertia": 33403.43,
+      "silhouette": 0.2007,
+      "davies_bouldin": 1.9013
     },
     {
       "k": 4,
-      "inertia": 29079.8,
-      "silhouette": 0.1746,
-      "davies_bouldin": 1.8853
+      "inertia": 30013.71,
+      "silhouette": 0.22,
+      "davies_bouldin": 1.6403
     },
     {
       "k": 5,
-      "inertia": 26332.63,
-      "silhouette": 0.1736,
-      "davies_bouldin": 1.6743
+      "inertia": 26660.2,
+      "silhouette": 0.2349,
+      "davies_bouldin": 1.3589
     },
     {
       "k": 6,
-      "inertia": 23812.6,
-      "silhouette": 0.1894,
-      "davies_bouldin": 1.5107
+      "inertia": 23677.28,
+      "silhouette": 0.2154,
+      "davies_bouldin": 1.3281
     },
     {
       "k": 7,
-      "inertia": 22247.34,
-      "silhouette": 0.1892,
-      "davies_bouldin": 1.4304
+      "inertia": 20799.31,
+      "silhouette": 0.2427,
+      "davies_bouldin": 1.2908
     }
   ],
   "cluster_profiles": [
     {
       "cluster_id": 1,
       "code": "C2",
-      "persona_name": "Dengeli Hashtag'li Merak & Aciliyet Odaklı",
-      "size": 857,
-      "share_pct": 21.43,
-      "avg_virality_score": 74.2,
-      "avg_engagement_rate": 9.72,
-      "question_rate_pct": 27.9,
-      "avg_triggers": 2.75,
-      "avg_hashtags": 3.82,
-      "prime_time_pct": 21.1,
-      "avg_hook_len": 67.8
+      "persona_name": "Aşırı Hashtag'li Sade Bilgilendirici",
+      "size": 2493,
+      "share_pct": 66.55,
+      "avg_virality_score": 35.4,
+      "avg_engagement_rate": 2.14,
+      "question_rate_pct": 0.0,
+      "avg_triggers": 0.0,
+      "avg_hashtags": 6.48,
+      "prime_time_pct": 0.0,
+      "avg_hook_len": 40.5
     },
     {
       "cluster_id": 2,
       "code": "C3",
-      "persona_name": "Dengeli Hashtag'li Sade Bilgilendirici",
-      "size": 2491,
-      "share_pct": 62.28,
-      "avg_virality_score": 63.61,
-      "avg_engagement_rate": 8.49,
-      "question_rate_pct": 38.5,
-      "avg_triggers": 0.77,
-      "avg_hashtags": 3.26,
-      "prime_time_pct": 20.1,
-      "avg_hook_len": 66.3
+      "persona_name": "Aşırı Hashtag'li Sade Bilgilendirici #2",
+      "size": 400,
+      "share_pct": 10.68,
+      "avg_virality_score": 34.49,
+      "avg_engagement_rate": 2.41,
+      "question_rate_pct": 6.0,
+      "avg_triggers": 1.03,
+      "avg_hashtags": 6.31,
+      "prime_time_pct": 0.2,
+      "avg_hook_len": 46.8
+    },
+    {
+      "cluster_id": 3,
+      "code": "C4",
+      "persona_name": "Aşırı Hashtag'li Merak & Aciliyet Odaklı",
+      "size": 51,
+      "share_pct": 1.36,
+      "avg_virality_score": 33.57,
+      "avg_engagement_rate": 2.13,
+      "question_rate_pct": 2.0,
+      "avg_triggers": 0.57,
+      "avg_hashtags": 8.73,
+      "prime_time_pct": 15.7,
+      "avg_hook_len": 46.2
+    },
+    {
+      "cluster_id": 4,
+      "code": "C5",
+      "persona_name": "Aşırı Hashtag'li Sade Bilgilendirici (Prime-Time)",
+      "size": 192,
+      "share_pct": 5.13,
+      "avg_virality_score": 32.58,
+      "avg_engagement_rate": 3.09,
+      "question_rate_pct": 17.7,
+      "avg_triggers": 0.15,
+      "avg_hashtags": 6.91,
+      "prime_time_pct": 100.0,
+      "avg_hook_len": 42.8
     },
     {
       "cluster_id": 0,
       "code": "C1",
-      "persona_name": "Aşırı Hashtag'li Sade Bilgilendirici",
-      "size": 652,
-      "share_pct": 16.3,
-      "avg_virality_score": 49.41,
-      "avg_engagement_rate": 6.77,
-      "question_rate_pct": 37.6,
-      "avg_triggers": 0.96,
-      "avg_hashtags": 8.34,
-      "prime_time_pct": 19.0,
-      "avg_hook_len": 66.3
+      "persona_name": "Aşırı Hashtag'li Soru Kancalı",
+      "size": 610,
+      "share_pct": 16.28,
+      "avg_virality_score": 32.27,
+      "avg_engagement_rate": 2.04,
+      "question_rate_pct": 100.0,
+      "avg_triggers": 0.05,
+      "avg_hashtags": 6.5,
+      "prime_time_pct": 0.0,
+      "avg_hook_len": 45.9
     }
   ]
 }

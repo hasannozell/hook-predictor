@@ -84,6 +84,14 @@ BASE_FEATURE_NAMES: List[str] = [
 
 CATEGORY_FEATURE_NAMES: List[str] = [f"cat_{idx}" for idx in range(len(CATEGORIES))]
 ALL_FEATURE_NAMES: List[str] = BASE_FEATURE_NAMES + CATEGORY_FEATURE_NAMES
+CREATOR_FEATURE_NAMES: List[str] = [
+    "has_creator_profile",
+    "log_subscribers",
+    "log_channel_avg_views",
+    "channel_views_per_sub",
+    "channel_avg_engagement",
+]
+FULL_FEATURE_NAMES: List[str] = ALL_FEATURE_NAMES + CREATOR_FEATURE_NAMES
 TFIDF_SVD_COMPONENTS: int = 12
 SVD_FEATURE_NAMES: List[str] = [f"tfidf_svd_{idx}" for idx in range(TFIDF_SVD_COMPONENTS)]
 
@@ -117,6 +125,11 @@ FEATURE_LABELS_TR: Dict[str, str] = {
     "is_lunch_peak": "Öğle Zirve Saati (12:00-14:00)",
     "is_dead_hours": "Düşük Trafik Saati (02:00-06:00)",
     "is_tiktok": "Platform: TikTok",
+    "has_creator_profile": "Hesap Geçmişi Mevcut",
+    "log_subscribers": "Takipçi / Abone Ölçeği (log10)",
+    "log_channel_avg_views": "Kanal Önceki Ort. İzlenme (log10)",
+    "channel_views_per_sub": "Kanal İzlenme / Abone Oranı",
+    "channel_avg_engagement": "Kanal Önceki Ort. Etkileşim (%)",
 }
 for _i, _cat in enumerate(CATEGORIES):
     FEATURE_LABELS_TR[f"cat_{_i}"] = f"Kategori: {_cat}"
@@ -234,7 +247,27 @@ def extract_features_single(
     return features, details
 
 
-def build_feature_matrix(df: pd.DataFrame) -> pd.DataFrame:
+def extract_creator_features_single(
+    subscriber_count: float | int | None = 0,
+    channel_avg_views: float | int | None = 0.0,
+    channel_avg_engagement: float | None = 0.0,
+) -> Dict[str, float]:
+    """Hesap / kanal geçmişinden sızıntısız ölçeklenmiş öznitelikler üretir."""
+    subs = max(float(subscriber_count or 0.0), 0.0)
+    avg_views = max(float(channel_avg_views or 0.0), 0.0)
+    avg_eng = max(0.0, min(30.0, float(channel_avg_engagement or 0.0)))
+    has_profile = 1.0 if (subs > 0.0 or avg_views > 0.0 or avg_eng > 0.0) else 0.0
+    views_per_sub = min(avg_views / max(subs, 10.0), 50.0) if (subs > 0.0 and avg_views > 0.0) else 0.0
+    return {
+        "has_creator_profile": has_profile,
+        "log_subscribers": round(math.log10(subs + 1.0), 5) if subs > 0.0 else 0.0,
+        "log_channel_avg_views": round(math.log10(avg_views + 1.0), 5) if avg_views > 0.0 else 0.0,
+        "channel_views_per_sub": round(views_per_sub, 4),
+        "channel_avg_engagement": round(avg_eng, 4),
+    }
+
+
+def build_feature_matrix(df: pd.DataFrame, include_creator: bool = False) -> pd.DataFrame:
     """Video DataFrame'ini ML eğitimine hazır öznitelik matrisine dönüştürür."""
     rows: List[Dict[str, float]] = []
     for rec in df.to_dict(orient="records"):
@@ -246,8 +279,17 @@ def build_feature_matrix(df: pd.DataFrame) -> pd.DataFrame:
             platform=rec.get("platform", "YouTube Shorts"),
             category=rec.get("category", CATEGORIES[0]),
         )
+        if include_creator:
+            feats.update(
+                extract_creator_features_single(
+                    subscriber_count=rec.get("subscriber_count", 0),
+                    channel_avg_views=rec.get("channel_avg_views", 0.0),
+                    channel_avg_engagement=rec.get("channel_avg_engagement", 0.0),
+                )
+            )
         rows.append(feats)
-    return pd.DataFrame(rows, columns=ALL_FEATURE_NAMES)
+    cols = FULL_FEATURE_NAMES if include_creator else ALL_FEATURE_NAMES
+    return pd.DataFrame(rows, columns=cols)
 
 
 def build_corpus_text_single(title: str, hook_text: str) -> str:

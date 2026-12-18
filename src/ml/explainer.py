@@ -8,7 +8,7 @@ Her kullanıcı tahmini için:
 
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -39,7 +39,8 @@ def explain_local_shap(
         base_value = float(base_value)
 
     contributions: List[Dict[str, Any]] = []
-    for feat, val, s_val in zip(ALL_FEATURE_NAMES, feature_row.iloc[0].to_numpy(dtype=float), shap_vals):
+    feat_cols = list(feature_row.columns)
+    for feat, val, s_val in zip(feat_cols, feature_row.iloc[0].to_numpy(dtype=float), shap_vals):
         # Kategori one-hot 0 olanları kalabalık etmemek için atla
         if feat.startswith("cat_") and val == 0.0 and abs(s_val) < 0.25:
             continue
@@ -73,6 +74,8 @@ def _predict_variant_score(
     publish_hour: int,
     platform: str,
     category: str,
+    feature_names: Optional[List[str]] = None,
+    creator_features: Optional[Dict[str, float]] = None,
 ) -> float:
     feats, _ = extract_features_single(
         title=title,
@@ -82,7 +85,10 @@ def _predict_variant_score(
         platform=platform,
         category=category,
     )
-    df_row = pd.DataFrame([feats], columns=ALL_FEATURE_NAMES)
+    if creator_features:
+        feats.update(creator_features)
+    cols = feature_names if feature_names is not None else ALL_FEATURE_NAMES
+    df_row = pd.DataFrame([{c: feats.get(c, 0.0) for c in cols}], columns=cols)
     pred = float(model.predict(df_row)[0])
     return max(1.0, min(99.0, pred))
 
@@ -98,10 +104,19 @@ def generate_what_if_recommendations(
     category: str,
     features: Dict[str, float],
     nlp_details: Dict[str, Any],
+    feature_names: Optional[List[str]] = None,
+    creator_features: Optional[Dict[str, float]] = None,
 ) -> Dict[str, Any]:
     """Eğitilmiş ML modeli üzerinde What-If simülasyonları çalıştırıp somut öneriler üretir."""
     recommendations: List[Dict[str, Any]] = []
     safe_base = max(base_score, 10.0)
+
+    def _sim(t: str, h: str, tags: str, hr: int) -> float:
+        return _predict_variant_score(
+            model, t, h, tags, hr, platform, category,
+            feature_names=feature_names,
+            creator_features=creator_features,
+        )
 
     def _pct_change(new_score: float) -> float:
         return round(((new_score - base_score) / safe_base) * 100.0, 1)
@@ -109,7 +124,7 @@ def generate_what_if_recommendations(
     # 1. İlk cümlede soru kancası yoksa simüle et
     if features["has_question_hook"] == 0.0:
         sample_q_hook = f"Biliyor muydun? {hook_text.rstrip('.!')} nasıl daha iyi yapılır?"
-        alt_score = _predict_variant_score(model, title, sample_q_hook, hashtags, publish_hour, platform, category)
+        alt_score = _sim(title, sample_q_hook, hashtags, publish_hour)
         gain_pts = round(alt_score - base_score, 1)
         gain_pct = _pct_change(alt_score)
         if gain_pts > 1.0:
@@ -133,7 +148,7 @@ def generate_what_if_recommendations(
     parsed_tags = nlp_details.get("hashtags_parsed", [])
     if tag_count > 5:
         trimmed_tags = " ".join(parsed_tags[:4])
-        alt_score = _predict_variant_score(model, title, hook_text, trimmed_tags, publish_hour, platform, category)
+        alt_score = _sim(title, hook_text, trimmed_tags, publish_hour)
         gain_pts = round(alt_score - base_score, 1)
         gain_pct = _pct_change(alt_score)
         if gain_pts > 0.5:
@@ -156,7 +171,7 @@ def generate_what_if_recommendations(
         # 4 etikete sınırla
         suggested_list = suggested_tags.split()[:4]
         suggested_tags = " ".join(suggested_list)
-        alt_score = _predict_variant_score(model, title, hook_text, suggested_tags, publish_hour, platform, category)
+        alt_score = _sim(title, hook_text, suggested_tags, publish_hour)
         gain_pts = round(alt_score - base_score, 1)
         gain_pct = _pct_change(alt_score)
         if gain_pts > 0.5:
@@ -178,7 +193,7 @@ def generate_what_if_recommendations(
     # 3. Merak / Tetikleyici kelime eksikse simüle et
     if features["trigger_word_count"] == 0.0:
         alt_hook = f"Sakın bu hatayı yapma! {hook_text}"
-        alt_score = _predict_variant_score(model, title, alt_hook, hashtags, publish_hour, platform, category)
+        alt_score = _sim(title, alt_hook, hashtags, publish_hour)
         gain_pts = round(alt_score - base_score, 1)
         gain_pct = _pct_change(alt_score)
         if gain_pts > 1.0:
@@ -200,7 +215,7 @@ def generate_what_if_recommendations(
     # 4. Sayı / Liste kancası yoksa simüle et
     if features["has_number_hook"] == 0.0:
         alt_hook = f"3 gizli taktik: {hook_text}"
-        alt_score = _predict_variant_score(model, title, alt_hook, hashtags, publish_hour, platform, category)
+        alt_score = _sim(title, alt_hook, hashtags, publish_hour)
         gain_pts = round(alt_score - base_score, 1)
         gain_pct = _pct_change(alt_score)
         if gain_pts > 1.0:
@@ -222,7 +237,7 @@ def generate_what_if_recommendations(
     # 5. 24 saat taraması ile en iyi paylaşım saatini bul
     hourly_curve: List[Dict[str, Any]] = []
     for hr in range(24):
-        hr_score = _predict_variant_score(model, title, hook_text, hashtags, hr, platform, category)
+        hr_score = _sim(title, hook_text, hashtags, hr)
         hourly_curve.append({"hour": hr, "hour_label": f"{hr:02d}:00", "predicted_score": round(hr_score, 2)})
 
     best_hour_entry = max(hourly_curve, key=lambda h: h["predicted_score"])
@@ -249,7 +264,7 @@ def generate_what_if_recommendations(
     hook_len = int(features["hook_char_len"])
     if hook_len > 110:
         shortened = hook_text[:72].rsplit(" ", 1)[0].rstrip(",;:") + "!"
-        alt_score = _predict_variant_score(model, title, shortened, hashtags, publish_hour, platform, category)
+        alt_score = _sim(title, shortened, hashtags, publish_hour)
         gain_pts = round(alt_score - base_score, 1)
         gain_pct = _pct_change(alt_score)
         if gain_pts > 0.5:
@@ -269,7 +284,7 @@ def generate_what_if_recommendations(
             )
     elif hook_len < 24:
         expanded = f"{hook_text} - bunu mutlaka görmelisin!"
-        alt_score = _predict_variant_score(model, title, expanded, hashtags, publish_hour, platform, category)
+        alt_score = _sim(title, expanded, hashtags, publish_hour)
         gain_pts = round(alt_score - base_score, 1)
         gain_pct = _pct_change(alt_score)
         if gain_pts > 0.5:
@@ -291,7 +306,7 @@ def generate_what_if_recommendations(
     # 7. Emoji / vurgu kontrolü
     if features["emoji_count"] == 0.0:
         alt_hook = f"{hook_text} 🔥"
-        alt_score = _predict_variant_score(model, title, alt_hook, hashtags, publish_hour, platform, category)
+        alt_score = _sim(title, alt_hook, hashtags, publish_hour)
         gain_pts = round(alt_score - base_score, 1)
         gain_pct = _pct_change(alt_score)
         if gain_pts > 0.8:
@@ -325,8 +340,110 @@ def generate_what_if_recommendations(
             }
         )
 
+    # 8. Tek Tıkla Otomatik Optimize Edilmiş Taslak (Açgözlü / Model Doğrulamalı)
+    opt_title = title
+    opt_hook = hook_text
+    opt_tags = hashtags
+    opt_hour = int(publish_hour) % 24
+    opt_score = _sim(opt_title, opt_hook, opt_tags, opt_hour)
+    applied_changes: List[str] = []
+
+    # 8a. Hashtag optimizasyonu
+    tag_candidates: List[tuple[str, str]] = []
+    if tag_count > 5 and parsed_tags:
+        tag_candidates.append((" ".join(parsed_tags[:4]), f"Hashtag sayısı {tag_count} → 4'e indirildi"))
+        tag_candidates.append((" ".join(parsed_tags[:2]), f"Hashtag sayısı {tag_count} → 2'ye indirildi"))
+        tag_candidates.append(("", f"Aşırı hashtag ({tag_count} adet) temizlendi"))
+    elif tag_count < 3:
+        cand_tags = " ".join(((hashtags.strip() + " #shorts #keşfet #ipucu").strip()).split()[:3])
+        tag_candidates.append((cand_tags, "Odaklı hashtag eklendi (3 adet)"))
+
+    best_tag_val, best_tag_lbl, best_tag_sc = opt_tags, "", opt_score
+    for cand_t, lbl in tag_candidates:
+        sc = _sim(opt_title, opt_hook, cand_t, opt_hour)
+        if sc > best_tag_sc + 0.15:
+            best_tag_sc = sc
+            best_tag_val = cand_t
+            best_tag_lbl = lbl
+    if best_tag_lbl:
+        opt_tags = best_tag_val
+        opt_score = best_tag_sc
+        applied_changes.append(best_tag_lbl)
+
+    # 8b. En iyi paylaşım saati
+    best_hr_sc = opt_score
+    best_hr_val = opt_hour
+    for hr in range(24):
+        sc = _sim(opt_title, opt_hook, opt_tags, hr)
+        if sc > best_hr_sc + 0.15:
+            best_hr_sc = sc
+            best_hr_val = hr
+    if best_hr_val != opt_hour:
+        applied_changes.append(f"Paylaşım saati {opt_hour:02d}:00 → {best_hr_val:02d}:00 olarak güncellendi")
+        opt_hour = best_hr_val
+        opt_score = best_hr_sc
+
+    # 8c. İlk cümle (Hook) güçlendirme adayları
+    hook_base = opt_hook.strip()
+    short_base = hook_base[:68].rsplit(" ", 1)[0].rstrip(",;:") if len(hook_base) > 78 else hook_base.rstrip(".!")
+    hook_candidates: List[tuple[str, str]] = []
+    if features["hook_char_len"] > 95:
+        hook_candidates.append((f"{short_base}!", "Uzun kanca 3 saniyede okunacak şekilde kısaltıldı"))
+    if features["trigger_word_count"] == 0.0:
+        hook_candidates.append((f"SAKIN BU HATAYI YAPMA! {short_base}?", "Merak/uyarı tetikleyicisi ve soru kancası eklendi"))
+    if features["has_question_hook"] == 0.0:
+        hook_candidates.append((f"Biliyor muydun? {short_base} nasıl daha iyi yapılır?", "İlk cümleye doğrudan soru kancası eklendi"))
+    if features["has_number_hook"] == 0.0:
+        hook_candidates.append((f"3 GİZLİ TAKTİK: {short_base} 🔥", "Somut sayı, vurgu ve emoji eklendi"))
+    if features["emoji_count"] == 0.0:
+        hook_candidates.append((f"{short_base} 🔥", "Dikkat çekici görsel vurgu (emoji) eklendi"))
+
+    best_hk_val, best_hk_lbl, best_hk_sc = opt_hook, "", opt_score
+    for cand_h, lbl in hook_candidates:
+        sc = _sim(opt_title, cand_h, opt_tags, opt_hour)
+        if sc > best_hk_sc + 0.15:
+            best_hk_sc = sc
+            best_hk_val = cand_h
+            best_hk_lbl = lbl
+    if best_hk_lbl:
+        opt_hook = best_hk_val
+        opt_score = best_hk_sc
+        applied_changes.append(best_hk_lbl)
+
+    # 8d. Başlık uzunluğu / netliği güçlendirmesi
+    title_candidates: List[tuple[str, str]] = []
+    if len(opt_title.strip()) < 34:
+        title_candidates.append((f"{opt_title.strip()} — 3 Önemli Detay 🔥", "Başlık daha açıklayıcı ve dikkat çekici hâle getirildi"))
+        title_candidates.append((f"{opt_title.strip().upper()} | Bilmen Gerekenler", "Başlığa net vurgu eklendi"))
+    best_tt_val, best_tt_lbl, best_tt_sc = opt_title, "", opt_score
+    for cand_tt, lbl in title_candidates:
+        sc = _sim(cand_tt, opt_hook, opt_tags, opt_hour)
+        if sc > best_tt_sc + 0.15:
+            best_tt_sc = sc
+            best_tt_val = cand_tt
+            best_tt_lbl = lbl
+    if best_tt_lbl:
+        opt_title = best_tt_val
+        opt_score = best_tt_sc
+        applied_changes.append(best_tt_lbl)
+
+    base_sim = _sim(title, hook_text, hashtags, int(publish_hour) % 24)
+    delta_sim = round(max(0.0, opt_score - base_sim), 2)
+    optimized_draft = {
+        "title": opt_title,
+        "hook_text": opt_hook,
+        "hashtags": opt_tags,
+        "publish_hour": opt_hour,
+        "before_score": round(base_score, 2),
+        "after_score": round(min(99.0, base_score + delta_sim), 2),
+        "score_gain": delta_sim,
+        "applied_changes": applied_changes,
+        "improved": bool(applied_changes and delta_sim >= 0.3),
+    }
+
     return {
         "recommendations": recommendations,
         "hourly_curve": hourly_curve,
         "best_hour": best_hour_entry,
+        "optimized_draft": optimized_draft,
     }
