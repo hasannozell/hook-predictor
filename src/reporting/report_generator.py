@@ -298,10 +298,20 @@ FULL_REPORT_TEMPLATE = Template(
   </table>
   {% endif %}
 
-  <h2>6. Veri Sızıntısı (Data Leakage) Denetimi</h2>
+  <h2>6. Veri Sızıntısı (Data Leakage) Denetimi ve Kanal Ablasyonu</h2>
+  {% if reg.creator_ablation and reg.creator_ablation.enabled %}
+  <p><strong>Kanal Geçmişi Ablasyonu ({{ reg.creator_ablation.cv_strategy }}):</strong> Sadece İçerik (36 öz.) CV R² = <span class="mono">{{ reg.creator_ablation.content_only_cv_r2 }}</span> (MAE {{ reg.creator_ablation.content_only_test_mae }}) → İçerik + Kanal Geçmişi (41 öz.) CV R² = <span class="mono">{{ reg.creator_ablation.content_plus_creator_cv_r2 }}</span> (MAE {{ reg.creator_ablation.content_plus_creator_test_mae }}, <strong>+{{ reg.creator_ablation.cv_r2_gain }} CV R²</strong>).</p>
+  {% endif %}
+  {% if reg.error_analysis %}
+  <p><strong>Kör Test Hata Analizi (n={{ reg.error_analysis.n_test }}):</strong> Tahminlerin <strong>%{{ reg.error_analysis.within_5_pts_pct }}</strong>'i ±5 puan, <strong>%{{ reg.error_analysis.within_10_pts_pct }}</strong>'i ±10 puan bandında (MedAE = <span class="mono">{{ reg.error_analysis.median_abs_error }}</span>).</p>
+  {% endif %}
   {% if reg.leakage_audit %}
   <p>Denetim Sonucu: <strong>{{ "GEÇTİ" if reg.leakage_audit.passed else "BAŞARISIZ" }}</strong> · Seçim Kriteri: {{ reg.leakage_audit.model_selection_criterion }} · Train/Test ID Çakışması: {{ reg.leakage_audit.train_test_id_overlap }}.</p>
   {% endif %}
+
+  <h2>7. Proje Bağlantıları</h2>
+  <p><strong>Canlı Web Uygulaması:</strong> <a href="https://hookpredictor.streamlit.app/">https://hookpredictor.streamlit.app/</a><br/>
+  <strong>GitHub Kaynak Kod Deposu:</strong> <a href="https://github.com/hasanozell/hookpredictor">https://github.com/hasanozell/hookpredictor</a></p>
 </div>
 </body>
 </html>
