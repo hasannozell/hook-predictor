@@ -475,52 +475,12 @@ def generate_thesis_docx(output_path: Path = DEFAULT_OUTPUT_DOCX) -> Path:
     )
 
     # =========================================================================
-    # ABSTRACT (ENGLISH)
-    # =========================================================================
-    _add_chapter_heading(doc, "ABSTRACT", page_break=True)
-    _add_para(
-        doc,
-        f"On short-form video platforms such as YouTube Shorts and TikTok, viewer retention is largely determined "
-        f"within the first three seconds, making video titles, opening hooks, hashtag strategies, and publishing schedules "
-        f"critical drivers of engagement. Because official platform APIs impose strict quotas and access barriers, "
-        f"building reproducible real-world data mining pipelines remains challenging. This thesis presents HookPredictor, "
-        f"an end-to-end data mining and B2B Freemium SaaS decision-support platform that collects public YouTube Shorts "
-        f"data without official APIs, extracts multilingual Transformer and structured hook features, and combines "
-        f"supervised, unsupervised, and explainable AI methods.",
-    )
-    _add_para(
-        doc,
-        f"Following the CRISP-DM methodology, a balanced real-world dataset of {n_real:,} verified YouTube Shorts videos "
-        f"across 8 categories (417–499 videos per category) and {n_channels:,} unique channels was constructed, enriched "
-        f"with {n_subs:,} real subscriber counts and {n_loo:,} leakage-free leave-one-out channel baselines. A Sim-to-Real "
-        f"domain shift evaluation against {n_seed:,} synthetic reference videos confirmed statistically significant "
-        f"distributional divergence (Kolmogorov-Smirnov and Mann-Whitney U, p < 0.001). Under strict creator-grouped "
-        f"cross-validation (GroupKFold by channel_id), adding historical creator baselines raised 5-fold CV R² from "
-        f"{cab.get('content_only_cv_r2', 0):.4f} (36 content features) to {cab.get('content_plus_creator_cv_r2', 0):.4f} "
-        f"(41 content + creator features). Overall regression performance was led by the 4-branch Multi-Modal Neural "
-        f"Stacking model (CV R² = {best_reg['cv_r2']:.4f}, blind Test R² = {best_reg['test_r2']:.4f}, MAE = {best_reg['mae']:.3f}, "
-        f"MedAE = {ea.get('median_abs_error', 0):.2f}). In 3-class StratifiedGroupKFold classification, {best_cls['model']} "
-        f"achieved CV Macro-F1 = {best_cls['cv_macro_f1']:.4f} and OvR ROC-AUC = {best_cls['roc_auc_ovr']:.4f}, while "
-        f"binary Top-25% detection reached ROC-AUC = {best_bin['binary_auc']:.4f} ({best_bin['model']}). The system is "
-        f"completed with K-Means/PCA clustering (k = {clu_rep.get('best_k', 5)}, Silhouette = {clu_rep.get('best_silhouette', 0):.4f}), "
-        f"Apriori association rules, SHAP interpretability, counterfactual What-If optimization, and a live cloud-deployed "
-        f"Dual-Mode (Customer SaaS + Academic Jury) web application.",
-    )
-    _add_para(
-        doc,
-        "Data Mining, Virality Prediction, YouTube Shorts, Natural Language Processing, Multilingual Transformer, "
-        "Multi-Modal Stacking, GroupKFold, SHAP Explainability, K-Means Clustering, Apriori, B2B SaaS.",
-        bold_prefix="Keywords: ",
-    )
-
-    # =========================================================================
     # İÇİNDEKİLER, ŞEKİLLER, TABLOLAR VE KISALTMALAR
     # =========================================================================
     _add_chapter_heading(doc, "İÇİNDEKİLER", page_break=True)
     toc_items = [
         ("ÖZET", "ii"),
-        ("ABSTRACT", "iii"),
-        ("İÇİNDEKİLER / ŞEKİLLER / TABLOLAR / KISALTMALAR", "iv"),
+        ("İÇİNDEKİLER / ŞEKİLLER / TABLOLAR / KISALTMALAR", "iii"),
         ("BÖLÜM 1. GİRİŞ", "1"),
         ("    1.1 Problem Tanımı ve Motivasyon", "1"),
         ("    1.2 Çalışmanın Amacı, Kapsamı ve Özgün Katkıları", "1"),
