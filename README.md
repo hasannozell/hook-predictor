@@ -4,7 +4,6 @@
 
 - **Canlı Web Uygulaması:** https://hookpredictor.streamlit.app/
 - **GitHub Kaynak Kod Deposu:** https://github.com/hasanozell/hookpredictor
-- **Bitirme Tezi Formatında Word Raporu:** [docs/HookPredictor_Bitirme_Tezi_Raporu.docx](docs/HookPredictor_Bitirme_Tezi_Raporu.docx)
 
 ---
 
@@ -65,8 +64,5 @@ pytest -v
 ```
 
 ## Akademik Dokümanlar
-- **Bitirme Tezi Formatı Word Raporu:** [docs/HookPredictor_Bitirme_Tezi_Raporu.docx](docs/HookPredictor_Bitirme_Tezi_Raporu.docx)
-- **Dönem Projesi Markdown Teknik Raporu:** [docs/PROJE_RAPORU.md](docs/PROJE_RAPORU.md)
-- **4 Kişilik Sunum Planı ve Jüri Soru-Cevap:** [docs/SUNUM_PLANI.md](docs/SUNUM_PLANI.md)
 - **Canlı Web Uygulaması:** https://hookpredictor.streamlit.app/
 - **GitHub Deposu:** https://github.com/hasanozell/hookpredictor
